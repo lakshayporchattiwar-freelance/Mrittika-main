@@ -1,5 +1,9 @@
 -- Beetroot Lip Balm product
 ALTER TABLE products ADD COLUMN IF NOT EXISTS mrp INTEGER;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS ingredients TEXT[] DEFAULT '{}';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS how_to_use TEXT[] DEFAULT '{}';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS benefits TEXT[] DEFAULT '{}';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS good_to_know TEXT;
 
 INSERT INTO products (name, slug, description, price, mrp, category, sku, stock, stock_quantity, weight, status, is_active, images, ingredients, how_to_use, benefits, good_to_know)
 VALUES (
