@@ -14,6 +14,7 @@ type ProductInfo = {
   name: string
   slug: string
   price: number
+  mrp?: number
   image: string
 }
 
@@ -39,6 +40,7 @@ export default function ProductCTA({ productId }: ProductCTAProps) {
       name: product.name,
       slug: product.slug,
       price: product.price,
+      mrp: product.mrp,
       qty: 1,
       image: product.image,
     })
@@ -52,6 +54,7 @@ export default function ProductCTA({ productId }: ProductCTAProps) {
       name: product.name,
       slug: product.slug,
       price: product.price,
+      mrp: product.mrp,
       qty: 1,
       image: product.image,
     })

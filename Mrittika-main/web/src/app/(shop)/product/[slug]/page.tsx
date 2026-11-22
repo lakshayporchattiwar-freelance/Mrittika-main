@@ -5,11 +5,13 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { getShopProducts } from "@/lib/shopProducts"
 import { getUgcForProduct } from "@/lib/ugc"
+import { getDiscountPercent } from "@/data/products"
 import ProductCTA from "@/components/ProductCTA"
 import ProductGallery from "@/components/ProductGallery"
 import { ProductReviews } from "@/components/ReviewSection"
 import LiveProductRating from "@/components/LiveProductRating"
 import UGCSection from "@/components/UGCSection"
+import { Droplets, Heart, Leaf, Sparkles } from "lucide-react"
 import styles from "./product.module.css"
 
 type ProductPageProps = {
@@ -85,6 +87,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   const ugcItems = await getUgcForProduct(product.slug)
+  const isLipBalm = product.slug === "beetroot-lip-balm"
+  const mrp = product.mrp ?? product.comparePrice
+  const discount = getDiscountPercent(product.price, mrp)
 
   return (
     <section className={`section ${styles.product}`}>
@@ -95,12 +100,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <div className={styles.topGrid}>
-          <ProductGallery product={product} />
+          <ProductGallery
+            product={product}
+            aspectRatio={isLipBalm ? "3 / 4" : "1 / 1"}
+            contain={isLipBalm}
+          />
 
           <div className={styles.details}>
             <div className={styles.badges}>
               <span className="badge">Natural</span>
               <span className="badge">Handcrafted</span>
+              {product.isNew && <span className={styles.newBadge}>New</span>}
+              {isLipBalm && <span className={styles.weightPill}>5 gm</span>}
             </div>
             <h1>{product.name}</h1>
             <div className={styles.rating}>
@@ -108,7 +119,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
             <div className={styles.price}>
               ₹{product.price}
+              {mrp && mrp > product.price && (
+                <>
+                  <span className={styles.mrp}>₹{mrp}</span>
+                  <span className={styles.discountPill}>{discount}% OFF</span>
+                </>
+              )}
             </div>
+            {isLipBalm && <p className={styles.taxNote}>Inclusive of all taxes</p>}
+            <p className={styles.shortDesc}>{product.shortDescription}</p>
             <ProductCTA productId={product.id} />
             <div className={styles.trust}>
               <span>Free shipping</span>
@@ -119,6 +138,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <UGCSection items={ugcItems} />
+
+        {isLipBalm && (
+          <div className={styles.benefitsGrid}>
+            {[
+              { icon: Droplets, label: "Deeply Moisturises" },
+              { icon: Heart, label: "Soft & Supple Lips" },
+              { icon: Leaf, label: "100% Natural" },
+              { icon: Sparkles, label: "Natural Beetroot Tint" },
+            ].map(({ icon: Icon, label }) => (
+              <div key={label} className={styles.benefitCard}>
+                <Icon size={24} className={styles.benefitIcon} />
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className={styles.accordion}>
           <AccordionItem title="Description" defaultOpen>
@@ -135,9 +170,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
           {product.ingredients && product.ingredients.length > 0 && (
             <AccordionItem title="Ingredients">
               <ul className={styles.ingredientList}>
-                {product.ingredients.map((item, i) => (
-                  <li key={i}>{renderBold(item)}</li>
-                ))}
+                {product.ingredients.map((item, i) => {
+                  const parts = String(item).split(/\s*[—–-]\s*/)
+                  const name = parts[0]
+                  const benefit = parts.slice(1).join(" — ")
+                  return (
+                    <li key={i} className={styles.ingredientRow}>
+                      <strong>{name}</strong>
+                      {benefit && <span className={styles.ingredientBenefit}> — {benefit}</span>}
+                    </li>
+                  )
+                })}
               </ul>
             </AccordionItem>
           )}
@@ -178,6 +221,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     <Image src={item.image} alt={item.name} fill className={styles.relatedImage} sizes="(max-width: 768px) 50vw, 180px" loading="lazy" />
                   </div>
                   <span>{item.name}</span>
+                  <span className={styles.relatedPrice}>
+                    ₹{item.price}
+                    {(item.mrp ?? item.comparePrice) && (item.mrp ?? item.comparePrice)! > item.price && (
+                      <span className={styles.relatedMrp}>₹{item.mrp ?? item.comparePrice}</span>
+                    )}
+                  </span>
                 </Link>
               ))}
           </div>

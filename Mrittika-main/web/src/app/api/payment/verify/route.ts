@@ -4,6 +4,7 @@ import { saveOrder, updateOrder } from '@/lib/orderStore';
 import { createShiprocketOrder } from '@/lib/shiprocket';
 import { sendOrderConfirmationEmail } from '@/lib/notifications';
 import { requireAdmin } from '@/lib/supabase';
+import { getServerPrice } from '@/lib/productPrices';
 
 export async function POST(req: NextRequest) {
   console.log('[VERIFY] Payment verification started');
@@ -47,7 +48,16 @@ export async function POST(req: NextRequest) {
 
   const orderId = internalOrderId || `MRT-${Date.now()}`;
 
-  const items = orderData?.items || [];
+  const rawItems = orderData?.items || [];
+  const validatedItems: any[] = [];
+  for (const it of rawItems) {
+    const serverPrice = await getServerPrice(it.slug);
+    if (serverPrice === null) {
+      return NextResponse.json({ success: false, error: `Unknown product: ${it.slug}` }, { status: 400 });
+    }
+    validatedItems.push({ ...it, price: serverPrice });
+  }
+  const items = validatedItems;
   const customer = orderData?.customer;
 
   if (!items.length || !customer?.email || !customer?.firstName) {

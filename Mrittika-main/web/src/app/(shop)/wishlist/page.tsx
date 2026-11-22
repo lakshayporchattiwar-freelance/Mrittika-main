@@ -13,6 +13,7 @@ type WishlistProduct = {
   name: string
   slug: string
   price: number
+  mrp?: number
   shortDescription: string
   image: string
   images: string[]
@@ -85,6 +86,9 @@ export default function WishlistPage() {
                   <h3>{product.name}</h3>
                   <p className="text-muted">{product.shortDescription}</p>
                   <span className={styles.price}>₹{product.price}</span>
+                  {product.mrp && product.mrp > product.price && (
+                    <span className={styles.mrp}>₹{product.mrp}</span>
+                  )}
                   <div className={styles.actions}>
                     <button
                       className={styles.btnCart}
@@ -94,6 +98,7 @@ export default function WishlistPage() {
                           name: product.name,
                           slug: product.slug,
                           price: product.price,
+                          mrp: product.mrp,
                           qty: 1,
                           image: product.image,
                         })

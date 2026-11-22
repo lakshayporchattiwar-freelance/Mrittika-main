@@ -7,9 +7,11 @@ import styles from "./ProductGallery.module.css";
 
 type ProductGalleryProps = {
   product: ShopProduct;
+  aspectRatio?: string;
+  contain?: boolean;
 };
 
-export default function ProductGallery({ product }: ProductGalleryProps) {
+export default function ProductGallery({ product, aspectRatio = "1 / 1", contain = false }: ProductGalleryProps) {
   const images = product.images.length > 0 ? product.images : [product.image];
   const [activeIndex, setActiveIndex] = useState(0);
   const [transitioning, setTransitioning] = useState(false);
@@ -66,6 +68,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
     <div className={styles.gallery}>
       <div
         className={styles.mainImage}
+        style={{ aspectRatio, background: contain ? "#f5f0e8" : undefined }}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -81,7 +84,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
             src={images[activeIndex]}
             alt={`${product.name} - image ${activeIndex + 1}`}
             fill
-            className={styles.galleryImage}
+            className={`${styles.galleryImage} ${contain ? styles.contain : ""}`}
             sizes="(max-width: 768px) 100vw, 50vw"
             priority={activeIndex === 0}
             loading={activeIndex === 0 ? "eager" : "lazy"}

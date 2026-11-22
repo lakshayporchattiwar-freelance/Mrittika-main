@@ -16,8 +16,8 @@ export async function GET(req: NextRequest) {
 
     const { data, error } = await supabase
       .from('products')
-      .select('id, name, slug, price, description, images, image_url')
-      .eq('is_active', true)
+      .select('id, name, slug, price, mrp, description, images, image_url')
+      .eq('status', 'Active')
       .in('slug', slugList)
 
     if (error) {
@@ -40,6 +40,7 @@ export async function GET(req: NextRequest) {
         name: p.name,
         slug: p.slug,
         price: p.price,
+        mrp: p.mrp || null,
         shortDescription: p.description || '',
         image: resolvedImages[0] || fallback,
         images: resolvedImages.length > 0 ? resolvedImages : [fallback],
@@ -55,8 +56,7 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await supabase
     .from('products')
-    .select('id, name, slug, price, description')
-    .eq('is_active', true)
+    .select('id, name, slug, price, mrp, description')
     .eq('status', 'Active')
     .or(`name.ilike.%${q}%,description.ilike.%${q}%`)
     .limit(10)
@@ -70,6 +70,7 @@ export async function GET(req: NextRequest) {
     name: p.name,
     slug: p.slug,
     price: p.price,
+    mrp: p.mrp || null,
     shortDescription: p.description || '',
   }))
 

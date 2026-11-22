@@ -1,5 +1,17 @@
 let tokenCache: { value: string; expiry: number } | null = null;
 
+const PRODUCT_WEIGHTS_KG: Record<string, number> = {
+  'ubtan-mix-face-pack': 0.25,
+  'soft-glow-face-pack': 0.25,
+  'oil-control-face-pack': 0.25,
+  'soft-glow-soap': 0.10,
+  'beetroot-lip-balm': 0.03,
+};
+
+const PRODUCT_HSN: Record<string, number> = {
+  'beetroot-lip-balm': 33041000,
+};
+
 export async function getShiprocketToken(): Promise<string> {
   if (tokenCache && tokenCache.expiry > Date.now()) {
     return tokenCache.value;
@@ -104,7 +116,7 @@ export async function createShiprocketOrder(order: any): Promise<{
       selling_price: String(item.price),
       discount: '',
       tax: '',
-      hsn: 33049900,
+      hsn: PRODUCT_HSN[item.slug] ?? 33049900,
     })),
     payment_method: order.paymentMethod === 'COD' ? 'COD' : 'Prepaid',
     shipping_charges: shippingCharges > 0 ? shippingCharges : 0,
@@ -112,13 +124,11 @@ export async function createShiprocketOrder(order: any): Promise<{
     transaction_charges: codTransactionCharge,
     total_discount: order.discountAmount || 0,
     sub_total: itemsSubtotal,
-    length: 12,
-    breadth: 12,
-    height: 6,
-    weight: order.items.reduce((sum: number, item: any) => {
-      const productWeight = item.slug === 'soft-glow-soap' ? 0.10 : 0.25;
-      return sum + (productWeight * item.qty);
-    }, 0) || 0.25,
+    length: order.items.every((i: any) => i.slug === 'beetroot-lip-balm') ? 10 : 12,
+    breadth: order.items.every((i: any) => i.slug === 'beetroot-lip-balm') ? 6 : 12,
+    height: order.items.every((i: any) => i.slug === 'beetroot-lip-balm') ? 4 : 6,
+    weight: order.items.reduce((sum: number, item: any) =>
+      sum + (PRODUCT_WEIGHTS_KG[item.slug] ?? 0.25) * item.qty, 0) || 0.25,
   };
 
   console.log('[SHIPROCKET] Sending payload:', JSON.stringify(payload, null, 2));

@@ -8,6 +8,7 @@ import { useCart } from "@/context/CartContext";
 import WishlistButton from "@/components/WishlistButton";
 import styles from "./ProductCard.module.css";
 import type { ShopProduct } from "@/lib/shopProducts";
+import { getDiscountPercent } from "@/data/products";
 
 type ProductCardProps = {
   product: ShopProduct;
@@ -41,6 +42,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       name: product.name,
       slug: product.slug,
       price: product.price,
+      mrp: product.mrp ?? product.comparePrice,
       qty: 1,
       image: product.image,
     });
@@ -56,6 +58,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       name: product.name,
       slug: product.slug,
       price: product.price,
+      mrp: product.mrp ?? product.comparePrice,
       qty: 1,
       image: product.image,
     });
@@ -88,7 +91,10 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         <div className={styles.priceRow}>
           <span className={styles.price}>₹{product.price}</span>
           {product.comparePrice && product.comparePrice > product.price && (
-            <span className={styles.comparePrice}>₹{product.comparePrice}</span>
+            <>
+              <span className={styles.comparePrice}>₹{product.comparePrice}</span>
+              <span className={styles.discountPill}>{getDiscountPercent(product.price, product.comparePrice)}% OFF</span>
+            </>
           )}
         </div>
         <div className={styles.actions}>

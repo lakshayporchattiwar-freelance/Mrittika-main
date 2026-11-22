@@ -14,6 +14,7 @@ type SearchResult = {
   name: string
   slug: string
   price: number
+  mrp?: number
   shortDescription: string
 }
 
@@ -96,6 +97,9 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                 <div>
                   <span className={styles.resultName}>{product.name}</span>
                   <span className={styles.resultPrice}>₹{product.price}</span>
+                  {product.mrp && product.mrp > product.price && (
+                    <span className={styles.resultMrp}>₹{product.mrp}</span>
+                  )}
                 </div>
                 <span className={styles.resultDesc}>{product.shortDescription}</span>
               </Link>

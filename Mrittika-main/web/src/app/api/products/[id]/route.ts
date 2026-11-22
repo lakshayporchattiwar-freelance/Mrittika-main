@@ -34,6 +34,7 @@ export async function GET(
       name: product.name,
       slug: product.slug,
       price: product.price,
+      mrp: product.mrp || null,
       image: resolvedImages[0] || fallback,
       images: resolvedImages.length > 0 ? resolvedImages : [fallback],
     },

@@ -5,7 +5,7 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import styles from "@/app/(shop)/shop/shop.module.css";
 
-const categories = ["All", "Face", "Body", "Bundles"] as const;
+const categories = ["All", "Face", "Body", "Lip Care", "Bundles"] as const;
 type Category = (typeof categories)[number];
 
 const comingSoonCategories: Category[] = ["Bundles"];

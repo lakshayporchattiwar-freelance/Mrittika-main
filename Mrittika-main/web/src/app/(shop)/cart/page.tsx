@@ -18,6 +18,7 @@ export default function CartPage() {
   const shipping = total >= 499 ? 0 : 49;
   const discountAmount = appliedCoupon ? appliedCoupon.discountAmount : 0;
   const grandTotal = total - discountAmount + shipping;
+  const totalSavings = items.reduce((sum, i) => sum + ((i.mrp && i.mrp > i.price ? i.mrp - i.price : 0) * i.qty), 0);
 
   async function handleApplyCoupon() {
     const trimmed = couponCode.trim();
@@ -106,14 +107,25 @@ export default function CartPage() {
                       <button onClick={() => updateQty(item.id, item.qty + 1)}>+</button>
                     </div>
                   </div>
-                  <div className={styles.price}>₹{item.price * item.qty}</div>
+                  <div className={styles.price}>
+                    ₹{item.price * item.qty}
+                    {item.mrp && item.mrp > item.price && (
+                      <span className={styles.mrp}>₹{item.mrp * item.qty}</span>
+                    )}
+                  </div>
                   <button className={styles.remove} onClick={() => removeItem(item.id)}>×</button>
                 </div>
               ))}
             </div>
-            <div className={styles.summary}>
-              <h2>Order Summary</h2>
-              <div className={styles.row}>
+              <div className={styles.summary}>
+                <h2>Order Summary</h2>
+                {totalSavings > 0 && (
+                  <div className={styles.row}>
+                    <span>You save</span>
+                    <span>₹{totalSavings}</span>
+                  </div>
+                )}
+                <div className={styles.row}>
                 <span>Subtotal</span>
                 <span>₹{total}</span>
               </div>

@@ -3,17 +3,25 @@ export type Product = {
   name: string;
   slug: string;
   price: number;
+  mrp?: number;
   rating: number;
   reviewCount: number;
   shortDescription: string;
+  tagline?: string;
   image: string;
   images: string[];
   description?: string;
-  ingredients?: string[];
+  ingredients?: string[] | { name: string; benefit: string }[];
   howToUse?: string[];
+  benefits?: string[];
   category?: string;
-  isNew?: boolean;
+  tags?: string[];
+  sku?: string;
+  stock?: number;
   weight?: number;
+  isActive?: boolean;
+  isNew?: boolean;
+  netWeight?: string;
 };
 
 export const products: Product[] = [
@@ -125,4 +133,56 @@ export const products: Product[] = [
     isNew: true,
     weight: 0.10,
   },
+  {
+    id: "beetroot-lip-balm",
+    name: "Mrittika Beetroot Lip Balm",
+    slug: "beetroot-lip-balm",
+    tagline: "Nourish your lips, naturally.",
+    shortDescription: "A nourishing beetroot lip balm that naturally tints and softens dry, dull lips.",
+    description:
+      "Mrittika Beetroot Lip Balm is a nourishing blend of shea butter, cocoa butter, coconut oil, castor oil and beeswax, tinted naturally with beetroot. It hydrates, keeps lips soft and supple, and leaves a natural rosy tint. Enriched with Vitamin E to help protect dry lips, it is made to be carried everywhere and used through the day.",
+    price: 149,
+    mrp: 169,
+    rating: 0,
+    reviewCount: 0,
+    image: "/images/products/beetroot-lip-balm.webp",
+    images: [
+      "/images/products/beetroot-lip-balm.webp",
+      "/images/products/beetroot-lip-balm-back.webp",
+      "/images/products/beetroot-lip-balm-ingredients.webp",
+    ],
+    category: "Lip Care",
+    tags: ["lip balm", "beetroot", "lips", "natural", "tinted"],
+    sku: "MBL-LIP-001",
+    stock: 100,
+    weight: 0.03,
+    isActive: true,
+    isNew: true,
+    netWeight: "5 gm",
+    ingredients: [
+      { name: "Beetroot", benefit: "Naturally tints and revives dull lips" },
+      { name: "Shea Butter", benefit: "Deeply nourishes and softens" },
+      { name: "Cocoa Butter", benefit: "Hydrates and keeps lips supple" },
+      { name: "Coconut Oil", benefit: "Soothes and keeps lips moisturised" },
+      { name: "Castor Oil", benefit: "Nourishes and maintains lip health" },
+      { name: "Beeswax", benefit: "Creates a natural protective barrier" },
+      { name: "Vitamin E", benefit: "Helps repair and protect dry lips" },
+    ],
+    howToUse: [
+      "Twist up the balm and glide it gently over clean, dry lips.",
+      "Reapply through the day whenever lips feel dry.",
+      "Apply before bed for overnight softness.",
+    ],
+    benefits: [
+      "Deeply moisturises",
+      "Soft and supple lips",
+      "100% natural ingredients",
+      "Natural beetroot tint",
+    ],
+  },
 ];
+
+export function getDiscountPercent(price: number, mrp?: number | null) {
+  if (!mrp || mrp <= price) return 0;
+  return Math.round(((mrp - price) / mrp) * 100);
+}

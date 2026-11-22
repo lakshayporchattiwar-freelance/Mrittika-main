@@ -70,6 +70,7 @@ export default function RazorpayCheckout({
         body: JSON.stringify({
           amount: Math.round(total * 100),
           receipt: internalOrderId,
+          items,
         }),
       });
 

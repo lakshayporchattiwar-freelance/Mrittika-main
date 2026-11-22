@@ -3,6 +3,7 @@ import { saveOrder, updateOrder } from '@/lib/orderStore';
 import { createShiprocketOrder } from '@/lib/shiprocket';
 import { sendOrderConfirmationEmail } from '@/lib/notifications';
 import { requireAdmin } from '@/lib/supabase';
+import { getServerPrice } from '@/lib/productPrices';
 
 export async function POST(req: NextRequest) {
   console.log('[COD] COD order started');
@@ -30,6 +31,17 @@ export async function POST(req: NextRequest) {
   }
 
   const orderId = `MRT-COD-${Date.now()}`;
+
+  const rawItems = orderData.items || [];
+  const validatedItems: any[] = [];
+  for (const it of rawItems) {
+    const serverPrice = await getServerPrice(it.slug);
+    if (serverPrice === null) {
+      return NextResponse.json({ success: false, error: `Unknown product: ${it.slug}` }, { status: 400 });
+    }
+    validatedItems.push({ ...it, price: serverPrice });
+  }
+  orderData.items = validatedItems;
 
   const itemsSubtotal = orderData.items.reduce((sum: number, item: any) => sum + (item.price * item.qty), 0);
   const shippingCharge = itemsSubtotal >= 499 ? 0 : 49;

@@ -74,6 +74,7 @@ interface Product {
   good_to_know?: string
   category: string
   price: number
+  mrp?: number
   compare_price?: number
   sku?: string
   stock_quantity: number
@@ -93,6 +94,7 @@ const categories = [
   "Serum",
   "Kit",
   "Bundle",
+  "Lip Care",
 ]
 
 const defaultForm = {
@@ -105,6 +107,7 @@ const defaultForm = {
   goodToKnow: "",
   category: "Face Pack",
   price: 0,
+  mrp: 0,
   comparePrice: 0,
   sku: "",
   stockQuantity: 0,
@@ -185,6 +188,7 @@ export default function ProductsPage() {
       goodToKnow: product.good_to_know || "",
       category: product.category,
       price: product.price,
+      mrp: product.mrp || 0,
       comparePrice: product.compare_price || 0,
       sku: product.sku || "",
       stockQuantity: product.stock_quantity,
@@ -234,6 +238,7 @@ export default function ProductsPage() {
       goodToKnow: form.goodToKnow || undefined,
       category: form.category,
       price: form.price,
+      mrp: form.mrp || undefined,
       compare_price: form.comparePrice || undefined,
       sku: form.sku || undefined,
       stock_quantity: form.stockQuantity,
@@ -574,6 +579,15 @@ export default function ProductsPage() {
                   type="number"
                   value={form.price}
                   onChange={(e) => setForm((p) => ({ ...p, price: Number(e.target.value) }))}
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label>MRP (₹)</Label>
+                <Input
+                  type="number"
+                  value={form.mrp}
+                  onChange={(e) => setForm((p) => ({ ...p, mrp: Number(e.target.value) }))}
                   className="mt-1"
                 />
               </div>

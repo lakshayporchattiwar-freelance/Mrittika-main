@@ -94,6 +94,16 @@
   font-weight: 700;
   color: var(--color-primary);
   margin-top: var(--space-1);
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.mrp {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  font-weight: 400;
 }
 
 .actions {

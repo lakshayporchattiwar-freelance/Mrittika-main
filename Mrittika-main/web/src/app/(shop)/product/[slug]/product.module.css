@@ -259,8 +259,98 @@
   margin-top: var(--space-6);
 }
 
+.newBadge {
+  background: var(--color-primary);
+  color: var(--color-white-warm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.weightPill {
+  background: var(--color-natural-light);
+  color: var(--color-natural-dark);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.mrp {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  margin-left: var(--space-3);
+  font-weight: 400;
+}
+
+.discountPill {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: #16a34a;
+  background: #dcfce7;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-full);
+  margin-left: var(--space-2);
+}
+
+.taxNote {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.shortDesc {
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed, 1.6);
+}
+
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .benefitsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.benefitCard {
+  background: var(--color-white-warm);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-text-dark);
+}
+
+.benefitIcon {
+  color: var(--color-primary);
+}
+
+.ingredientRow {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  color: var(--color-text-muted);
+}
+
+.ingredientBenefit {
+  color: var(--color-text-muted);
+}
+
 .steps {
-  list-style: none;
   padding: 0;
   display: grid;
   gap: var(--space-4);
@@ -286,3 +376,19 @@
   font-size: var(--text-sm);
   flex-shrink: 0;
 }
+
+.relatedPrice {
+  font-weight: 600;
+  color: var(--color-primary);
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.relatedMrp {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+

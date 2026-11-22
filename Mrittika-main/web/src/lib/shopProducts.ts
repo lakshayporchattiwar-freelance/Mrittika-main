@@ -5,6 +5,7 @@ export interface ShopProduct {
   name: string
   slug: string
   price: number
+  mrp?: number
   comparePrice?: number
   rating: number
   reviewCount: number
@@ -79,7 +80,8 @@ export async function getShopProducts(): Promise<ShopProduct[]> {
       name: p.name,
       slug: p.slug,
       price: p.price,
-      comparePrice: p.compare_price || undefined,
+      mrp: p.mrp || p.compare_price || undefined,
+      comparePrice: p.compare_price || p.mrp || undefined,
       rating: avgRating,
       reviewCount: revCount,
       shortDescription: p.description || "",

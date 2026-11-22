@@ -14,6 +14,7 @@ export async function upsertProduct(product: {
   goodToKnow?: string
   category: string
   price: number
+  mrp?: number
   compare_price?: number
   sku?: string
   stock_quantity: number
@@ -38,6 +39,7 @@ export async function upsertProduct(product: {
     good_to_know: product.goodToKnow || null,
     category: product.category,
     price: product.price,
+    mrp: product.mrp || null,
     compare_price: product.compare_price || null,
     sku: product.sku || null,
     stock_quantity: product.stock_quantity,

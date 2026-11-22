@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Razorpay from 'razorpay';
+import { getServerPrice } from '@/lib/productPrices';
 
 export async function POST(req: NextRequest) {
   console.log('[CREATE-ORDER] Starting order creation');
@@ -25,10 +26,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
-  const { amount, receipt } = body;
+  const { amount, receipt, items } = body;
 
-  if (!amount || typeof amount !== 'number' || amount <= 0) {
-    console.error('[CREATE-ORDER] Invalid amount:', amount);
+  let finalAmount = amount;
+  if (Array.isArray(items) && items.length > 0) {
+    let computed = 0;
+    for (const it of items) {
+      const serverPrice = await getServerPrice(it.slug);
+      if (serverPrice === null) {
+        return NextResponse.json({ error: `Unknown product: ${it.slug}` }, { status: 400 });
+      }
+      computed += serverPrice * (it.qty || 1);
+    }
+    finalAmount = Math.round(computed * 100);
+  }
+
+  if (!finalAmount || typeof finalAmount !== 'number' || finalAmount <= 0) {
+    console.error('[CREATE-ORDER] Invalid amount:', finalAmount);
     return NextResponse.json({ error: 'Invalid amount' }, { status: 400 });
   }
 
@@ -36,7 +50,7 @@ export async function POST(req: NextRequest) {
     const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
 
     const order = await razorpay.orders.create({
-      amount: Math.round(amount),
+      amount: Math.round(finalAmount),
       currency: 'INR',
       receipt: receipt || `MRT-${Date.now()}`,
     });
