@@ -7,8 +7,15 @@ export async function getServerPrice(slug: string): Promise<number | null> {
     const { data } = await supabase.from("products").select("price").eq("slug", slug).single()
     if (data && typeof data.price === "number") return data.price
   } catch {}
+  try {
+    const supabase = requireAdmin()
+    const { data } = await supabase.from("product_variants").select("price").eq("slug", slug).single()
+    if (data && typeof data.price === "number") return data.price
+  } catch {}
   const sp = staticProducts.find((p) => p.slug === slug)
-  return sp ? sp.price : null
+  if (sp) return sp.price
+  const variant = staticProducts.flatMap((p) => p.variants || []).find((v) => v.slug === slug)
+  return variant ? variant.price : null
 }
 
 export async function getServerPrices(slugs: string[]): Promise<Record<string, number>> {

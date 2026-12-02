@@ -4,9 +4,11 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { getShopProducts } from "@/lib/shopProducts"
+import { getProductVariants } from "@/lib/shopProducts"
 import { getUgcForProduct } from "@/lib/ugc"
 import { getDiscountPercent } from "@/data/products"
 import ProductCTA from "@/components/ProductCTA"
+import BodyOilPurchasePanel from "@/components/BodyOilPurchasePanel"
 import ProductGallery from "@/components/ProductGallery"
 import { ProductReviews } from "@/components/ReviewSection"
 import LiveProductRating from "@/components/LiveProductRating"
@@ -87,6 +89,24 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   const ugcItems = await getUgcForProduct(product.slug)
+  const variants = await getProductVariants(product.slug)
+  const hasVariants = variants && variants.length > 0
+
+  const productJsonLd = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": product.name,
+    "image": product.image,
+    "description": product.description ?? product.shortDescription,
+    "offers": {
+      "@type": "Offer",
+      "price": String(product.price),
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "Mrittika" },
+    },
+    "brand": { "@type": "Brand", "name": "Mrittika" },
+  };
   const isLipBalm = product.slug === "beetroot-lip-balm"
   const mrp = product.mrp ?? product.comparePrice
   const discount = getDiscountPercent(product.price, mrp)
@@ -94,6 +114,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <section className={`section ${styles.product}`}>
       <div className="container">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        />
         <div className={styles.breadcrumb}>
           <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> /{" "}
           <span>{product.name}</span>
@@ -128,7 +152,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
             {isLipBalm && <p className={styles.taxNote}>Inclusive of all taxes</p>}
             <p className={styles.shortDesc}>{product.shortDescription}</p>
-            <ProductCTA productId={product.id} />
+            {hasVariants ? (
+              <BodyOilPurchasePanel product={product} variants={variants} />
+            ) : (
+              <ProductCTA productId={product.id} />
+            )}
             <div className={styles.trust}>
               <span>Free shipping</span>
               <span>Easy returns</span>

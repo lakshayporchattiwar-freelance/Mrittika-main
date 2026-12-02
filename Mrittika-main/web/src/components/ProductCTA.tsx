@@ -37,6 +37,7 @@ export default function ProductCTA({ productId }: ProductCTAProps) {
     if (!product) return
     addItem({
       id: product.id,
+      lineId: product.id,
       name: product.name,
       slug: product.slug,
       price: product.price,
@@ -51,6 +52,7 @@ export default function ProductCTA({ productId }: ProductCTAProps) {
     setBuyNowLoading(true)
     addItem({
       id: product.id,
+      lineId: product.id,
       name: product.name,
       slug: product.slug,
       price: product.price,

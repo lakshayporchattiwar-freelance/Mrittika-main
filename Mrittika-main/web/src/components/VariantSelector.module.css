@@ -1,0 +1,49 @@
+.variantSelector {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-dark);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.options {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.option {
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-white-warm);
+  color: var(--color-text-dark);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--duration-normal) var(--ease-out),
+    background var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out);
+  white-space: nowrap;
+}
+
+.option:hover {
+  border-color: var(--color-primary);
+}
+
+.option.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white-warm);
+}
+
+.check {
+  margin-left: var(--space-1);
+  font-weight: 700;
+}

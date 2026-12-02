@@ -6,7 +6,16 @@ const PRODUCT_WEIGHTS_KG: Record<string, number> = {
   'oil-control-face-pack': 0.25,
   'soft-glow-soap': 0.10,
   'beetroot-lip-balm': 0.03,
+  'santal-ambrosia': 0.10,
+  'lavender-elixir': 0.10,
+  'vanilla-mocha-vibes': 0.10,
 };
+
+const BODY_OIL_SLUGS = new Set(['santal-ambrosia', 'lavender-elixir', 'vanilla-mocha-vibes']);
+
+function isBodyOilSlug(slug: string): boolean {
+  return BODY_OIL_SLUGS.has(slug);
+}
 
 const PRODUCT_HSN: Record<string, number> = {
   'beetroot-lip-balm': 33041000,
@@ -90,9 +99,16 @@ export async function createShiprocketOrder(order: any): Promise<{
 
   const itemsSubtotal = order.items.reduce((sum: number, item: any) => sum + (item.price * item.qty), 0);
   const shippingCharges = order.total - itemsSubtotal - (order.paymentMethod === 'COD' ? 49 : 0) - (order.discountAmount || 0);
-  const codTransactionCharge = order.paymentMethod === 'COD' ? 49 : 0;
+    const codTransactionCharge = order.paymentMethod === 'COD' ? 49 : 0;
 
-  const payload = {
+    const allLipBalm = order.items.every((i: any) => i.slug === 'beetroot-lip-balm');
+    const allBodyOil = order.items.length > 0 && order.items.every((i: any) => isBodyOilSlug(i.slug));
+    const bodyOilDims = { length: 10, breadth: 8, height: 6 };
+    const lipBalmDims = { length: 10, breadth: 6, height: 4 };
+    const defaultDims = { length: 12, breadth: 12, height: 6 };
+    const dims = allBodyOil ? bodyOilDims : allLipBalm ? lipBalmDims : defaultDims;
+
+    const payload = {
     order_id: order.id,
     order_date: new Date().toISOString().slice(0, 16).replace('T', ' '),
     pickup_location: pickupLocationName,
@@ -124,9 +140,9 @@ export async function createShiprocketOrder(order: any): Promise<{
     transaction_charges: codTransactionCharge,
     total_discount: order.discountAmount || 0,
     sub_total: itemsSubtotal,
-    length: order.items.every((i: any) => i.slug === 'beetroot-lip-balm') ? 10 : 12,
-    breadth: order.items.every((i: any) => i.slug === 'beetroot-lip-balm') ? 6 : 12,
-    height: order.items.every((i: any) => i.slug === 'beetroot-lip-balm') ? 4 : 6,
+    length: dims.length,
+    breadth: dims.breadth,
+    height: dims.height,
     weight: order.items.reduce((sum: number, item: any) =>
       sum + (PRODUCT_WEIGHTS_KG[item.slug] ?? 0.25) * item.qty, 0) || 0.25,
   };

@@ -100,7 +100,11 @@ export default function CartPage() {
                   </div>
                   <div className={styles.itemInfo}>
                     <h3>{item.name}</h3>
-                    <p className="text-muted">100g</p>
+                    {item.variantName ? (
+                      <p className="text-muted">{item.variantName}</p>
+                    ) : (
+                      <p className="text-muted">Bodycare</p>
+                    )}
                     <div className={styles.qty}>
                       <button onClick={() => updateQty(item.id, item.qty - 1)}>-</button>
                       <span>{item.qty}</span>

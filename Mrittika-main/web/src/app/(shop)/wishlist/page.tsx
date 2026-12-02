@@ -95,6 +95,7 @@ export default function WishlistPage() {
                       onClick={() =>
                         addItem({
                           id: product.id,
+                          lineId: product.id,
                           name: product.name,
                           slug: product.slug,
                           price: product.price,

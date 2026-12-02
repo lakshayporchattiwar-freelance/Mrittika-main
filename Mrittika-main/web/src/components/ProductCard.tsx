@@ -8,6 +8,7 @@ import { useCart } from "@/context/CartContext";
 import WishlistButton from "@/components/WishlistButton";
 import styles from "./ProductCard.module.css";
 import type { ShopProduct } from "@/lib/shopProducts";
+import type { CartItem } from "@/lib/types";
 import { getDiscountPercent } from "@/data/products";
 
 type ProductCardProps = {
@@ -21,6 +22,22 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
   const [hovered, setHovered] = useState(false);
   const [buyNowLoading, setBuyNowLoading] = useState(false);
   const [canHover, setCanHover] = useState(false);
+
+  const defaultVariant = product.variants?.[0];
+
+  const buildCartItem = (qty = 1): CartItem => ({
+    id: product.id,
+    lineId: `${product.id}-${defaultVariant?.slug || "default"}`,
+    name: defaultVariant ? `${product.name} — ${defaultVariant.name}` : product.name,
+    slug: defaultVariant?.slug || product.slug,
+    price: defaultVariant?.price ?? product.price,
+    mrp: product.mrp ?? product.comparePrice,
+    qty,
+    image: defaultVariant?.image ?? product.image,
+    variantKey: defaultVariant?.slug,
+    variantName: defaultVariant?.name,
+    sku: defaultVariant?.sku,
+  });
 
   useEffect(() => {
     setCanHover(window.matchMedia("(hover: hover)").matches);
@@ -37,15 +54,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
     e.preventDefault();
     e.stopPropagation();
     if (isSoldOut) return;
-    addItem({
-      id: product.id,
-      name: product.name,
-      slug: product.slug,
-      price: product.price,
-      mrp: product.mrp ?? product.comparePrice,
-      qty: 1,
-      image: product.image,
-    });
+    addItem(buildCartItem());
   };
 
   const handleBuyNow = (e: React.MouseEvent) => {
@@ -53,15 +62,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
     e.stopPropagation();
     if (isSoldOut) return;
     setBuyNowLoading(true);
-    addItem({
-      id: product.id,
-      name: product.name,
-      slug: product.slug,
-      price: product.price,
-      mrp: product.mrp ?? product.comparePrice,
-      qty: 1,
-      image: product.image,
-    });
+    addItem(buildCartItem());
     router.push("/checkout");
   };
 

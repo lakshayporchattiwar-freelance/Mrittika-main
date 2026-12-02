@@ -1,3 +1,14 @@
+export type ProductVariant = {
+  id: string;
+  productId: string;
+  name: string;
+  slug: string;
+  sku?: string;
+  price: number;
+  stock?: number;
+  image?: string;
+};
+
 export type Product = {
   id: string;
   name: string;
@@ -22,6 +33,7 @@ export type Product = {
   isActive?: boolean;
   isNew?: boolean;
   netWeight?: string;
+  variants?: ProductVariant[];
 };
 
 export const products: Product[] = [
@@ -178,6 +190,77 @@ export const products: Product[] = [
       "Soft and supple lips",
       "100% natural ingredients",
       "Natural beetroot tint",
+    ],
+  },
+  {
+    id: "body-oil",
+    name: "Mrittika Body Oil",
+    slug: "mrittika-body-oil",
+    price: 369,
+    rating: 0,
+    reviewCount: 0,
+    shortDescription:
+      "A nourishing body oil for dry skin that absorbs quickly without a greasy residue. Choose your signature fragrance.",
+    tagline: "100 ml · Choose your fragrance",
+    image: "/images/products/body-oil/collection.webp",
+    images: [
+      "/images/products/body-oil/collection.webp",
+    ],
+    description:
+      "Mrittika Body Oil is a lightweight, fast-absorbing body oil crafted for dry and dull skin. It melts in on contact, leaving skin soft, supple and lightly fragranced — without any greasy residue. Choose from three signature fragrances: Santal Ambrosia (sandalwood oil), Lavender Elixir (lavender oil), or Vanilla Mocha Vibes (coffee oil + vanilla oil).",
+    category: "Body",
+    tags: ["body oil", "bodycare", "dry skin", "nourishing", "fragrance"],
+    sku: "MBO-100",
+    stock: 100,
+    weight: 0.10,
+    netWeight: "100 ml",
+    isActive: true,
+    isNew: true,
+    ingredients: [
+      { name: "Sandalwood Oil", benefit: "Soothes and calms skin" },
+      { name: "Lavender Oil", benefit: "Relaxes and nourishes" },
+      { name: "Coffee Oil", benefit: "Revitalises and tones" },
+      { name: "Vanilla Oil", benefit: "Comforts and softens" },
+    ],
+    howToUse: [
+      "Dispense a few drops onto damp skin after bathing.",
+      "Massage gently in circular motions until fully absorbed.",
+      "Use daily for soft, supple, lightly fragranced skin.",
+    ],
+    benefits: [
+      "Fast-absorbing, non-greasy",
+      "Leaves skin soft and supple",
+      "Three signature fragrances",
+      "100 ml travel-friendly size",
+    ],
+    variants: [
+      {
+        id: "body-oil-santal-ambrosia",
+        productId: "body-oil",
+        name: "Santal Ambrosia",
+        slug: "santal-ambrosia",
+        sku: "MBO-SANTAL-100",
+        price: 369,
+        stock: 100,
+      },
+      {
+        id: "body-oil-lavender-elixir",
+        productId: "body-oil",
+        name: "Lavender Elixir",
+        slug: "lavender-elixir",
+        sku: "MBO-LAVENDER-100",
+        price: 369,
+        stock: 100,
+      },
+      {
+        id: "body-oil-vanilla-mocha-vibes",
+        productId: "body-oil",
+        name: "Vanilla Mocha Vibes",
+        slug: "vanilla-mocha-vibes",
+        sku: "MBO-VANILLA-100",
+        price: 369,
+        stock: 100,
+      },
     ],
   },
 ];
