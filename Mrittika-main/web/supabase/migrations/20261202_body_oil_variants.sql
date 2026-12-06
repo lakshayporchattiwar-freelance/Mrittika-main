@@ -36,7 +36,7 @@ WITH inserted_product AS (
     'Body',
     'Active',
     false,
-    ARRAY[NULL]
+    ARRAY['/images/products/body-oil/collection.webp']
   )
   ON CONFLICT (slug) DO UPDATE SET
     name = EXCLUDED.name,
