@@ -57,8 +57,6 @@ export default function BodyOilPurchasePanel({ product, variants }: BodyOilPurch
     router.push("/checkout");
   };
 
-  const price = selected ? selected.price : product.price;
-
   if (!selected) {
     return (
       <div className={styles.panel}>
@@ -72,10 +70,6 @@ export default function BodyOilPurchasePanel({ product, variants }: BodyOilPurch
   return (
     <div className={styles.panel}>
       <VariantSelector variants={variants} value={selectedSlug} onChange={setSelectedSlug} />
-      <div className={styles.price}>
-        ₹{price}
-      </div>
-      <p className={styles.size}>100 ml · {selected.name}</p>
       <div className={styles.actions}>
         <button className="btn btn-primary btn-lg" onClick={handleAdd}>
           Add to Cart
