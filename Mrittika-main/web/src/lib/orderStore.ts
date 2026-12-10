@@ -1,4 +1,5 @@
 import { requireAdmin } from './supabase';
+import { resolveProductImage } from './productImage';
 
 export interface OrderItem {
   id: string;
@@ -69,7 +70,7 @@ function rowToOrderRecord(order: any): OrderRecord {
       slug: item.product_slug,
       price: item.unit_price,
       qty: item.quantity,
-      image: item.image_url || `/images/products/${item.product_slug}.webp`,
+      image: resolveProductImage(item.product_slug, item.image_url),
     })),
     customer: {
       firstName: (order.customer_name || '').split(' ')[0] || '',

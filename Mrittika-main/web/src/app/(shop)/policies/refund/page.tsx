@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import styles from "../[slug]/policy.module.css";
 
 export const metadata: Metadata = {
-  title: "Refund Policy — Mrittika",
-  description: "Mrittika's return and refund policy — 7-day returns on damaged products, refunds via original payment method.",
+  title: "Returns & Refunds — Mrittika",
+  description: "Mrittika's cancellation, returns and refund policy — no general returns; remedies for damaged or incorrect products; prepaid refunds to the original payment method.",
 };
 
 export default function RefundPolicyPage() {
@@ -11,53 +11,68 @@ export default function RefundPolicyPage() {
     <section className={`section ${styles.policy}`}>
       <div className="container">
         <div className={styles.content}>
-          <h1>Refund &amp; Return Policy</h1>
-          <p className="text-muted">Last updated: June 2026</p>
-
-          <h2>Return Window</h2>
-          <p>
-            We accept returns within <strong>7 days</strong> of delivery for
-            products that arrive <strong>damaged or defective</strong>. Please
-            share an unboxing video or clear photos of the issue to initiate a
-            return.
-          </p>
-
-          <h2>Non-Returnable Items</h2>
-          <p>
-            Due to hygiene and safety standards, we{" "}
-            <strong>cannot accept returns on opened or used skincare
-            products</strong>. If the seal is broken, the product is
-            non-returnable unless it was received in a damaged condition.
-          </p>
-
-          <h2>Refund Process</h2>
-          <p>
-            Once your return is approved and the product is received at our
-            facility, refunds are processed within{" "}
-            <strong>5–7 business days</strong> via the{" "}
-            <strong>original payment method</strong>. COD orders will be
-            refunded via bank transfer upon providing valid bank details.
-          </p>
-
-          <h2>Exchanges</h2>
-          <p>
-            We currently do not offer direct exchanges. If you&apos;d like a
-            different product, please return the original item for a refund and
-            place a new order.
-          </p>
-
-          <h2>How to Initiate a Return</h2>
-          <p>
-            Contact us on <strong>WhatsApp at 6000386664</strong> with your
-            order ID and photos of the issue. Our team will guide you through
-            the process within 24–48 hours.
-          </p>
+          <h1>Returns, Refunds &amp; Cancellation Policy</h1>
+          <p className="text-muted">Last updated: December 2026</p>
 
           <h2>Cancellation</h2>
           <p>
-            Orders can be cancelled before they are dispatched. Once shipped,
-            the order cannot be cancelled — you may initiate a return after
-            delivery following the process above.
+            You may cancel your order <strong>before it is dispatched</strong>.
+            To cancel, contact us on WhatsApp at <strong>6000386664</strong> or
+            email <strong>mrittikaskinrituals@gmail.com</strong> with your order
+            number, or use the cancel option on your order page where available.
+            Once an order has been dispatched, it can no longer be cancelled
+            through the website.
+          </p>
+
+          <h2>Returns</h2>
+          <p>
+            For hygiene and safety reasons, we do not offer general returns or
+            accept returns of opened or used skincare products. This does not
+            affect your statutory rights where a product is damaged, defective,
+            expired, deficient, spurious, or incorrect.
+          </p>
+
+          <h2>Damaged, Defective or Incorrect Products</h2>
+          {/* TODO — OWNER APPROVAL REQUIRED: confirm the reporting window and
+              the final remedy choice (replacement / refund) before publishing
+              specific timelines. Statutory remedies must be preserved. */}
+          <p>
+            If your product arrives damaged, defective, expired, deficient,
+            spurious, or incorrect, please report it to us as soon as
+            reasonably possible after delivery on WhatsApp at{" "}
+            <strong>6000386664</strong> or by email at{" "}
+            <strong>mrittikaskinrituals@gmail.com</strong>, sharing clear photos
+            of the issue. An unboxing video is helpful evidence but is{" "}
+            <strong>not mandatory</strong>. Depending on the issue, the remedy
+            may include a replacement or a refund, as applicable under law.
+          </p>
+
+          <h2>Refunds</h2>
+          <p>
+            Approved refunds are made to your <strong>original payment
+            method</strong> wherever applicable. For prepaid orders cancelled
+            before dispatch, refunds are <strong>initiated within 3 days</strong>{" "}
+            of the approved cancellation; the time taken for the amount to
+            reflect depends on your bank or payment provider. For eligible COD
+            orders, refunds are made via bank transfer to the details you
+            provide.
+          </p>
+
+          <h2>COD Orders — Refused or Undelivered</h2>
+          <p>
+            If a Cash on Delivery order is refused or could not be delivered, we
+            will contact you to understand the issue and attempt redelivery. We
+            do not levy any penalty for a refused or undelivered COD order. If
+            redelivery is not possible, the order may be cancelled after our
+            contact attempts.
+          </p>
+
+          <h2>Contact Us</h2>
+          <p>
+            For cancellations, return requests, or refund queries, message us on{" "}
+            <strong>WhatsApp at 6000386664</strong> or email{" "}
+            <strong>mrittikaskinrituals@gmail.com</strong> with your order ID.
+            We will guide you through the next steps.
           </p>
         </div>
       </div>

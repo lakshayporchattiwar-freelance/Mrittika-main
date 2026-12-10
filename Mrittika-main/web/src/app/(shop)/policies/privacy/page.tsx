@@ -12,15 +12,16 @@ export default function PrivacyPolicyPage() {
       <div className="container">
         <div className={styles.content}>
           <h1>Privacy Policy</h1>
-          <p className="text-muted">Last updated: June 2026</p>
+          <p className="text-muted">Last updated: December 2026</p>
 
           <h2>1. Introduction</h2>
           <p>
-            Mrittika Wellness Pvt. Ltd. (&quot;we&quot;, &quot;us&quot;,
-            &quot;our&quot;) is committed to protecting your personal data in
-            compliance with the <strong>Digital Personal Data Protection Act,
-            2023 (DPDP 2023)</strong>. This policy explains what data we
-            collect, how we use it, and your rights as a data principal.
+            Charvi Kailash Khandar, trading as Mrittika Skin Rituals
+            (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;), is committed to
+            protecting your personal data in compliance with the{" "}
+            <strong>Digital Personal Data Protection Act, 2023 (DPDP 2023)</strong>.
+            This policy explains what data we collect, how we use it, and your
+            rights as a data principal.
           </p>
 
           <h2>2. Data We Collect</h2>
@@ -29,7 +30,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Identity Data:</strong> Full name</li>
             <li><strong>Contact Data:</strong> Email address, phone number</li>
             <li><strong>Address Data:</strong> Shipping and billing address</li>
-            <li><strong>Payment Data:</strong> Payment method details (processed securely by Razorpay — we do not store card/bank details)</li>
+            <li><strong>Payment Data:</strong> Payment is processed securely by our payment gateway, Razorpay</li>
             <li><strong>Usage Data:</strong> Browsing patterns, device info, and cookies</li>
           </ul>
 
@@ -37,11 +38,14 @@ export default function PrivacyPolicyPage() {
           <p>We use your personal data solely for the following lawful purposes:</p>
           <ul>
             <li>Processing and fulfilling your orders</li>
-            <li>Communicating order updates, shipping notifications, and delivery tracking</li>
+            <li>Communicating order updates, shipping notifications, and delivery tracking by email and WhatsApp (transactional messages only — these are not marketing communications)</li>
             <li>Providing customer support</li>
-            <li>Sending promotional offers and updates (only with your consent)</li>
             <li>Improving our website, products, and services</li>
           </ul>
+          <p>
+            We do not send promotional marketing emails and do not add customers
+            to promotional mailing lists.
+          </p>
 
           <h2>4. Legal Basis for Processing</h2>
           <p>
@@ -60,17 +64,19 @@ export default function PrivacyPolicyPage() {
             with third parties for marketing purposes. We share data only with:
           </p>
           <ul>
-            <li><strong>Logistics partners</strong> (Delhivery, Shiprocket) — name, phone, and delivery address for order fulfillment</li>
+            <li><strong>Logistics partner</strong> (Shiprocket) — name, phone, and delivery address for order fulfillment</li>
             <li><strong>Payment processor</strong> (Razorpay) — transaction data for secure payment processing</li>
             <li><strong>Legal authorities</strong> — when required by law or to protect our rights</li>
           </ul>
 
           <h2>6. Data Retention</h2>
+          {/* TODO — OWNER APPROVAL REQUIRED: confirm the retention schedule
+              (tax/accounting/dispute/legal) before publishing specific periods. */}
           <p>
             We retain your personal data only for as long as necessary to
             fulfill the purposes outlined in this policy, or as required by
-            law. Order-related data is retained for a minimum of 3 years for
-            tax and legal compliance.
+            applicable law. Specific retention periods will be published here
+            once confirmed.
           </p>
 
           <h2>7. Data Security</h2>
@@ -91,11 +97,13 @@ export default function PrivacyPolicyPage() {
             <li>Lodge a complaint with the Data Protection Board of India</li>
           </ul>
 
-          <h2>9. Cookies</h2>
+          <h2>9. Cookies &amp; Analytics</h2>
           <p>
-            We use essential cookies to operate the website and optional
-            analytics cookies to understand usage patterns. You can manage your
-            cookie preferences through your browser settings.
+            We use essential cookies to operate the website (for example, your
+            cart and checkout session). We also use Google Analytics to
+            understand aggregate website usage. We do not use advertising
+            tracking pixels. You can manage cookies through your browser
+            settings.
           </p>
 
           <h2>10. Children&apos;s Data</h2>
@@ -113,9 +121,8 @@ export default function PrivacyPolicyPage() {
 
           <h2>12. Contact</h2>
           <p>
-            For data-related queries or to exercise your rights, contact our
-            Data Protection Officer at{" "}
-            <strong>privacy@mrittika.in</strong> or message us on{" "}
+            For data-related queries or to exercise your rights, contact us at{" "}
+            <strong>mrittikaskinrituals@gmail.com</strong> or message us on{" "}
             <strong>WhatsApp at 6000386664</strong>.
           </p>
         </div>

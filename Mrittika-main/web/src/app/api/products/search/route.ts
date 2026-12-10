@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/supabase'
+import { resolveProductImage } from '@/lib/productImage'
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
@@ -31,10 +32,11 @@ export async function GET(req: NextRequest) {
       const resolvedImages = sourceImages.map((url: string) => {
         if (!url) return url
         if (url.startsWith('http://') || url.startsWith('https://')) return url
+        if (url.startsWith('/images/')) return url
         if (url.startsWith('/')) return `${supabaseUrl}/storage/v1/object/public${url}`
         return url
       })
-      const fallback = `/images/products/${p.slug}.webp`
+      const fallback = resolveProductImage(p.slug, null)
       return {
         id: p.id,
         name: p.name,

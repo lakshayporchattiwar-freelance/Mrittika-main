@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import FreeShippingBanner from "@/components/FreeShippingBanner";
+import { resolveProductImage } from "@/lib/productImage";
 import styles from "./cart.module.css";
 
 export default function CartPage() {
@@ -97,7 +98,7 @@ export default function CartPage() {
               {items.map((item) => (
                 <div key={item.id} className={styles.item}>
                   <div className={styles.itemImageWrap}>
-                    <Image src={item.image} alt={item.name} fill className={styles.itemImage} sizes="100px" />
+                    <Image src={resolveProductImage(item.slug, item.image)} alt={item.name} fill className={styles.itemImage} sizes="100px" />
                   </div>
                   <div className={styles.itemInfo}>
                     <h3>{item.name}</h3>

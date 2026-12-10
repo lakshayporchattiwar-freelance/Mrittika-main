@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/supabase';
+import { resolveProductImage } from '@/lib/productImage';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -36,7 +37,7 @@ export async function GET(req: NextRequest) {
       slug: item.product_slug,
       price: item.unit_price,
       qty: item.quantity,
-      image: `/images/products/${item.product_slug}.webp`,
+      image: resolveProductImage(item.product_slug, item.image_url),
     })),
     customer: {
       firstName: order.customer_name.split(' ')[0] || '',

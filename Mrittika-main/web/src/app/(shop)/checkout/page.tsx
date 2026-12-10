@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import RazorpayCheckout from "@/components/RazorpayCheckout";
 import OrderButton from "@/components/OrderButton";
 import FreeShippingBanner from "@/components/FreeShippingBanner";
+import { resolveProductImage } from "@/lib/productImage";
 import type { CustomerInfo } from "@/lib/types";
 import styles from "./checkout.module.css";
 
@@ -437,8 +439,13 @@ export default function CheckoutPage() {
               <FreeShippingBanner subtotal={cartTotal} />
               <div className={styles.summaryItems}>
                 {items.map((item) => (
-                  <div key={item.id} className={styles.summaryItem}>
-                    <span className={styles.summaryItemName}>{item.name} × {item.qty}</span>
+                  <div key={item.lineId || item.id} className={styles.summaryItem}>
+                    <span className={styles.summaryItemLeft}>
+                      <span className={styles.summaryItemThumb}>
+                        <Image src={resolveProductImage(item.slug, item.image)} alt={item.name} fill sizes="48px" />
+                      </span>
+                      <span className={styles.summaryItemName}>{item.name} × {item.qty}</span>
+                    </span>
                     <span className={styles.summaryItemPrice}>₹{item.price * item.qty}</span>
                   </div>
                 ))}

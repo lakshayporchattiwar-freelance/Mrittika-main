@@ -232,6 +232,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </AccordionItem>
           )}
 
+          <AccordionItem title="Product Information">
+            <div>
+              <p><strong>MRP:</strong> ₹{mrp ?? product.price} (inclusive of all taxes)</p>
+              {product.slug === "beetroot-lip-balm" && (
+                <p><strong>Net Quantity:</strong> 5 g</p>
+              )}
+              {product.slug === "mrittika-body-oil" && (
+                <p><strong>Net Quantity:</strong> 100 ml</p>
+              )}
+              <p><strong>Country of Origin:</strong> Made in India</p>
+              <p><strong>Marketed By:</strong> Mrittika Skin Rituals (Proprietor: Charvi Kailash Khandar), Maharashtra, India</p>
+              <p><strong>Batch No. / Manufacturing Date / Expiry:</strong> Printed on the product packaging</p>
+              <p><strong>Storage:</strong> Store in a cool, dry place away from direct sunlight. Keep the container closed after use.</p>
+              <p><strong>Caution:</strong> For external use only. Perform a patch test before first use. Discontinue use if irritation occurs. Keep out of reach of children.</p>
+              {/* TODO — OWNER APPROVAL REQUIRED: verify every declaration above
+                  against the physical label artwork, and add confirmed net
+                  quantities for face packs and soap once supplied (do not invent). */}
+            </div>
+          </AccordionItem>
+
           <AccordionItem title="Reviews">
             <ProductReviews productSlug={product.slug} />
           </AccordionItem>

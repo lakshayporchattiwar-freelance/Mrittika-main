@@ -12,13 +12,15 @@ export default function ShippingPolicyPage() {
       <div className="container">
         <div className={styles.content}>
           <h1>Shipping Policy</h1>
-          <p className="text-muted">Last updated: June 2026</p>
+          <p className="text-muted">Last updated: December 2026</p>
 
           <h2>Delivery Timelines</h2>
           <p>
-            We process all orders within 1–2 business days. Once dispatched,
-            standard delivery takes <strong>5–7 business days</strong> across
-            India, depending on your pin code and location.
+            We aim to dispatch all orders <strong>within 24 hours</strong>. Once
+            dispatched, delivery is estimated within{" "}
+            <strong>5–7 days</strong> across India, depending on your pin code
+            and courier serviceability. Delivery estimates are indicative and
+            may vary due to courier factors or unforeseen events.
           </p>
 
           <h2>Free Shipping</h2>
@@ -28,12 +30,12 @@ export default function ShippingPolicyPage() {
             shipping fee of ₹49.
           </p>
 
-          <h2>Courier Partners</h2>
+          <h2>Courier Partner</h2>
           <p>
-            We partner with <strong>Delhivery</strong> and{" "}
-            <strong>Shiprocket</strong> to ensure reliable, trackable delivery to
-            your doorstep. You will receive a tracking link via SMS and email
-            once your order is shipped.
+            We ship through <strong>Shiprocket</strong> to ensure reliable,
+            trackable delivery to your doorstep. Tracking details are shared
+            after dispatch by email/WhatsApp, and you can also track your order
+            on our Track Order page.
           </p>
 
           <h2>Coverage</h2>
@@ -51,9 +53,10 @@ export default function ShippingPolicyPage() {
 
           <h2>Order Tracking</h2>
           <p>
-            Once your order is dispatched, you can track it using the tracking
-            link shared via SMS and email. If you face any issues with delivery,
-            please contact us on <strong>WhatsApp at 6000386664</strong>.
+            Once your order is dispatched, tracking details are shared by
+            email/WhatsApp, and you can track it any time on our Track Order
+            page. If you face any issues with delivery, please contact us on{" "}
+            <strong>WhatsApp at 6000386664</strong>.
           </p>
         </div>
       </div>

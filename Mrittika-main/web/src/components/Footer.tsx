@@ -46,7 +46,7 @@ export default function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <span>Made with ❤ for Indian Skin · © 2026 Mrittika Wellness</span>
+        <span>Made with ❤ for Indian Skin · © 2026 Mrittika Skin Rituals</span>
         <div className={styles.payments}>
           <span>Razorpay</span>
           <span>UPI</span>

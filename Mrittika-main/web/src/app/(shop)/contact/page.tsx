@@ -139,7 +139,9 @@ export default function ContactPage() {
               <span>+91 6000386664</span>
             </a>
             <p>Email: mrittikaskinrituals@gmail.com</p>
-            <p>Address: Nagpur, Maharashtra</p>
+            {/* TODO — OWNER APPROVAL REQUIRED: publish the full business street
+                address only after public-display approval is confirmed. */}
+            <p>Address: Maharashtra, India</p>
             <p>Working hours: 10 AM - 7 PM IST</p>
             <a
               href="https://wa.me/916000386664"

@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabaseClient";
+import { resolveProductImage } from "@/lib/productImage";
 
 export type OrderItem = {
   name: string;
@@ -28,7 +29,7 @@ function toOrder(row: any): Order {
     name: item.product_name,
     price: item.unit_price,
     qty: item.quantity,
-    image: item.image_url || `/images/products/${item.product_slug}.webp`,
+    image: resolveProductImage(item.product_slug, item.image_url),
   }));
   return {
     id: row.id,

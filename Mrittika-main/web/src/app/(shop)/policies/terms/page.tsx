@@ -12,14 +12,14 @@ export default function TermsPage() {
       <div className="container">
         <div className={styles.content}>
           <h1>Terms &amp; Conditions</h1>
-          <p className="text-muted">Last updated: June 2026</p>
+          <p className="text-muted">Last updated: December 2026</p>
 
           <h2>1. Acceptance of Terms</h2>
           <p>
-            By accessing and using the Mrittika website (mrittika.in) and
-            purchasing our products, you agree to be bound by these Terms &amp;
-            Conditions. If you do not agree, please do not use our website or
-            services.
+            By accessing and using the Mrittika Skin Rituals website
+            (mrittikanaturals.co.in) and purchasing our products, you agree to
+            be bound by these Terms &amp; Conditions. If you do not agree,
+            please do not use our website or services.
           </p>
 
           <h2>2. Products &amp; Pricing</h2>
@@ -66,9 +66,9 @@ export default function TermsPage() {
           <h2>6. Intellectual Property</h2>
           <p>
             All content on this website — including text, images, logos, product
-            descriptions, and designs — is the intellectual property of Mrittika
-            Wellness Pvt. Ltd. and may not be reproduced, distributed, or used
-            without written permission.
+            descriptions, and designs — is the intellectual property of
+            Mrittika Skin Rituals (proprietor: Charvi Kailash Khandar) and may
+            not be reproduced, distributed, or used without written permission.
           </p>
 
           <h2>7. User Conduct</h2>
@@ -96,10 +96,11 @@ export default function TermsPage() {
           </p>
 
           <h2>10. Governing Law</h2>
+          {/* TODO — OWNER APPROVAL REQUIRED: confirm governing-law jurisdiction
+              wording after legal review. Do not select a forum solely by city. */}
           <p>
-            These terms are governed by the laws of India. Any disputes shall be
-            subject to the exclusive jurisdiction of the courts in Bengaluru,
-            Karnataka.
+            These terms are governed by the laws of India. Applicable
+            jurisdiction will be confirmed following legal review.
           </p>
 
           <h2>11. Changes to Terms</h2>
@@ -109,11 +110,25 @@ export default function TermsPage() {
             the revised terms.
           </p>
 
-          <h2>12. Contact</h2>
+          <h2>12. Grievance Redressal</h2>
+          {/* STAGING PLACEHOLDER — TODO — OWNER APPROVAL REQUIRED: a Grievance
+              Officer has not yet been appointed. Publish name, designation and
+              contact details here only after appointment is confirmed. */}
+          <p>
+            We are in the process of appointing a Grievance Officer, whose
+            details will be published on this page. Until then, please raise any
+            complaint with us on WhatsApp at <strong>6000386664</strong> or by
+            email at <strong>mrittikaskinrituals@gmail.com</strong>, including
+            your order number. Complaints are acknowledged within 48 hours and
+            are targeted for redressal within the timeline prescribed under
+            applicable law (one month).
+          </p>
+
+          <h2>13. Contact</h2>
           <p>
             For any questions regarding these terms, reach out to us on{" "}
-            <strong>WhatsApp at 6000386664</strong> or email us at
-            support@mrittika.in.
+            <strong>WhatsApp at 6000386664</strong> or email us at{" "}
+            <strong>mrittikaskinrituals@gmail.com</strong>.
           </p>
         </div>
       </div>
