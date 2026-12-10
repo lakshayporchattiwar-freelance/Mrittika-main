@@ -100,7 +100,7 @@ Modified:
 
 ## 5. Unresolved issues
 
-1. **GST invoicing not implemented** — no invoice generation, numbering, or tax breakup exists in code. Needs owner/CA inputs (GSTIN, HSN/SAC + rates per SKU, invoice timing/sequence) before any implementation. Do not hardcode assumed rates. (Note: Shiprocket payload currently carries hardcoded HSN codes — verify with CA; not changed here.)
+1. **GST invoicing not implemented** — no invoice generation, numbering, or tax breakup exists in code. GSTIN (`27OTJPK7173L1ZO`, checksum-valid) and HSN (`3304 99 90`) were supplied by the owner on 2026-12-10: GSTIN is published (footer, product info, terms) and recorded in `sellerInfo.ts`; HSN `33049990` is now the Shiprocket payload default (beetroot lip balm retains `33041000`). Still needed before invoice implementation: GST rates per SKU, invoice timing/sequence. Do not hardcode assumed rates.
 2. **Cosmetics manufacturing licence** — brief §4 is a business-level blocker outside website scope. Site copy stays factual; no licence number displayed or implied. Owner to obtain Maharashtra FDA guidance.
 3. **Payment methods "all" unverified** — exact enabled methods in production Razorpay dashboard to be confirmed.
 4. **Analytics/cookies in production** — verify actual GA tags/cookies + consent behaviour on the live site; Search Console is not a visitor tracker.
@@ -112,7 +112,7 @@ Modified:
 
 - [ ] Full street address on Contact/policies (public-display permission + principal-place-of-business confirmation).
 - [ ] Public display of phone `6000386664` (already used site-wide for support; confirm).
-- [ ] GSTIN + legal name/address exactly as on registration certificate; HSN/SAC + GST rates per SKU; invoice automation decision.
+- [x] GSTIN `27OTJPK7173L1ZO` + HSN `3304 99 90` supplied by owner (2026-12-10) and published/applied. Still pending: legal name/address exactly as on registration certificate (street-address public display unconfirmed); GST rates per SKU; invoice automation decision.
 - [ ] Grievance Officer appointment (self or appointee), name/designation/contact, complaint process.
 - [ ] Governing-law jurisdiction wording (legal review — Bengaluru clause removed).
 - [ ] Returns reporting window + final remedy choice (replacement vs refund), preserving statutory rights.

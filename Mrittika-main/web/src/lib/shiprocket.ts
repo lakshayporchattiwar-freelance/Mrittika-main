@@ -135,7 +135,7 @@ export async function createShiprocketOrder(order: any): Promise<{
       selling_price: String(item.price),
       discount: '',
       tax: '',
-      hsn: PRODUCT_HSN[item.slug] ?? 33049900,
+      hsn: PRODUCT_HSN[item.slug] ?? 33049990,
     })),
     payment_method: order.paymentMethod === 'COD' ? 'COD' : 'Prepaid',
     shipping_charges: shippingCharges > 0 ? shippingCharges : 0,

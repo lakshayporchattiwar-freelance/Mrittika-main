@@ -128,7 +128,8 @@ export default function TermsPage() {
           <p>
             For any questions regarding these terms, reach out to us on{" "}
             <strong>WhatsApp at 6000386664</strong> or email us at{" "}
-            <strong>mrittikaskinrituals@gmail.com</strong>.
+            <strong>mrittikaskinrituals@gmail.com</strong>. GSTIN:{" "}
+            <strong>27OTJPK7173L1ZO</strong>.
           </p>
         </div>
       </div>

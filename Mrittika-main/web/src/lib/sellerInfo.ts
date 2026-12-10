@@ -1,7 +1,8 @@
 // Central source of truth for seller/business details displayed on the website.
 // Values below are the CONFIRMED details from the owner-supplied compliance brief.
-// Do NOT add GSTIN, licence numbers, grievance-officer details, or a street address
+// Do NOT add licence numbers, grievance-officer details, or a street address
 // here until the owner supplies them and approves public display.
+// GSTIN and HSN below were supplied by the owner on 2026-12-10.
 
 export const SELLER = {
   legalName: "Charvi Kailash Khandar",
@@ -12,13 +13,14 @@ export const SELLER = {
   whatsappNumber: "916000386664",
   domain: "www.mrittikanaturals.co.in",
   region: "Maharashtra, India",
+  gstin: "27OTJPK7173L1ZO",
+  hsnCode: "3304 99 90",
 } as const;
 
 // TODO — OWNER APPROVAL REQUIRED before publishing any of the following:
 // - Street address: "343 Swami Vivekanand Nagar, Kanhan – 441401, Maharashtra"
 //   (confirm public-display permission + principal-place-of-business status)
 // - Public phone display confirmation for the number above.
-// - GSTIN (not yet supplied; obtain from GST registration certificate).
 // - Grievance Officer name/designation/contact (not yet appointed).
 // - Cosmetics manufacturing licence details (licence not currently held;
 //   do not display or imply one — see compliance brief Section 4).

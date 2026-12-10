@@ -242,7 +242,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <p><strong>Net Quantity:</strong> 100 ml</p>
               )}
               <p><strong>Country of Origin:</strong> Made in India</p>
-              <p><strong>Marketed By:</strong> Mrittika Skin Rituals (Proprietor: Charvi Kailash Khandar), Maharashtra, India</p>
+              <p><strong>Marketed By:</strong> Mrittika Skin Rituals (Proprietor: Charvi Kailash Khandar), Maharashtra, India · GSTIN: 27OTJPK7173L1ZO</p>
               <p><strong>Batch No. / Manufacturing Date / Expiry:</strong> Printed on the product packaging</p>
               <p><strong>Storage:</strong> Store in a cool, dry place away from direct sunlight. Keep the container closed after use.</p>
               <p><strong>Caution:</strong> For external use only. Perform a patch test before first use. Discontinue use if irritation occurs. Keep out of reach of children.</p>
