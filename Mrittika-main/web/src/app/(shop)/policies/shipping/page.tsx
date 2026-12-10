@@ -24,7 +24,7 @@ export default function ShippingPolicyPage() {
           <h2>Free Shipping</h2>
           <p>
             Enjoy <strong>free shipping</strong> on all orders above{" "}
-            <strong>₹499</strong>. Orders below this threshold incur a flat
+            <strong>₹799</strong>. Orders below this threshold incur a flat
             shipping fee of ₹49.
           </p>
 

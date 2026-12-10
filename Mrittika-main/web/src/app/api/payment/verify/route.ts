@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
   }
 
   const itemsSubtotal = items.reduce((sum: number, item: any) => sum + (item.price * item.qty), 0);
-  const shippingCharge = itemsSubtotal >= 499 ? 0 : 49;
+  const shippingCharge = itemsSubtotal >= 799 ? 0 : 49;
   const codCharge = 0;
   const discountAmt = orderData?.discountAmount || 0;
   const computedTotal = orderData?.total || (itemsSubtotal - discountAmt + shippingCharge + codCharge);

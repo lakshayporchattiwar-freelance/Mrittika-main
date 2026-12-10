@@ -1,0 +1,37 @@
+.banner {
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-natural-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.banner.unlocked {
+  border-color: #cfe3c4;
+  background: #eef4e9;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: #4a6741;
+  line-height: 1.45;
+}
+
+.track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(74, 103, 65, 0.18);
+  margin-top: var(--space-2);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #7a9e6e;
+  transition: width var(--duration-normal) var(--ease-out);
+}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import FreeShippingBanner from "@/components/FreeShippingBanner";
 import styles from "./cart.module.css";
 
 export default function CartPage() {
@@ -15,7 +16,7 @@ export default function CartPage() {
   const [couponError, setCouponError] = useState("");
   const [couponLoading, setCouponLoading] = useState(false);
 
-  const shipping = total >= 499 ? 0 : 49;
+  const shipping = total >= 799 ? 0 : 49;
   const discountAmount = appliedCoupon ? appliedCoupon.discountAmount : 0;
   const grandTotal = total - discountAmount + shipping;
   const totalSavings = items.reduce((sum, i) => sum + ((i.mrp && i.mrp > i.price ? i.mrp - i.price : 0) * i.qty), 0);
@@ -123,6 +124,7 @@ export default function CartPage() {
             </div>
               <div className={styles.summary}>
                 <h2>Order Summary</h2>
+                <FreeShippingBanner subtotal={total} />
                 {totalSavings > 0 && (
                   <div className={styles.row}>
                     <span>You save</span>

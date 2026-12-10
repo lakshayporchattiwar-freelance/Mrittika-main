@@ -107,7 +107,7 @@ export async function saveOrder(order: OrderRecord): Promise<void> {
   const customerName = `${order.customer?.firstName || ''} ${order.customer?.lastName || ''}`.trim() || 'Customer';
 
   const itemsSubtotal = (order.items || []).reduce((sum, item) => sum + ((item.price || 0) * (item.qty || 0)), 0);
-  const shippingCharge = order.shippingCharge ?? (itemsSubtotal >= 499 ? 0 : 49);
+  const shippingCharge = order.shippingCharge ?? (itemsSubtotal >= 799 ? 0 : 49);
   const codCharge = order.paymentMethod === 'COD' ? 49 : 0;
   const discountAmt = order.discountAmount || 0;
   const finalTotal = order.total || (itemsSubtotal - discountAmt + shippingCharge + codCharge);

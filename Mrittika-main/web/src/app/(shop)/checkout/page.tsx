@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import RazorpayCheckout from "@/components/RazorpayCheckout";
 import OrderButton from "@/components/OrderButton";
+import FreeShippingBanner from "@/components/FreeShippingBanner";
 import type { CustomerInfo } from "@/lib/types";
 import styles from "./checkout.module.css";
 
@@ -48,7 +49,7 @@ export default function CheckoutPage() {
     if (count === 0) router.push("/shop");
   }, [count, router]);
 
-  const shipping = cartTotal >= 499 ? 0 : 49;
+  const shipping = cartTotal >= 799 ? 0 : 49;
   const codCharge = paymentMethod === "cod" ? 49 : 0;
   const discountAmount = appliedCoupon ? appliedCoupon.discountAmount : 0;
   const grandTotal = cartTotal - discountAmount + shipping + codCharge;
@@ -433,6 +434,7 @@ export default function CheckoutPage() {
           <aside className={styles.sidebar}>
             <div className={styles.summaryCard}>
               <h3 className={styles.summaryTitle}>Order Summary</h3>
+              <FreeShippingBanner subtotal={cartTotal} />
               <div className={styles.summaryItems}>
                 {items.map((item) => (
                   <div key={item.id} className={styles.summaryItem}>
@@ -469,15 +471,6 @@ export default function CheckoutPage() {
                 <span>Total</span>
                 <span>₹{grandTotal}</span>
               </div>
-              {shipping === 0 && (
-                <div className={styles.freeShippingNote}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7a9e6e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                    <polyline points="22 4 12 14.01 9 11.01" />
-                  </svg>
-                  Free shipping on orders above ₹499
-                </div>
-              )}
             </div>
 
             <div className={styles.trustBadges}>

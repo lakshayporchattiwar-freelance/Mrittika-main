@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   orderData.items = validatedItems;
 
   const itemsSubtotal = orderData.items.reduce((sum: number, item: any) => sum + (item.price * item.qty), 0);
-  const shippingCharge = itemsSubtotal >= 499 ? 0 : 49;
+  const shippingCharge = itemsSubtotal >= 799 ? 0 : 49;
   const codCharge = 49;
 
   const orderRecord = {
