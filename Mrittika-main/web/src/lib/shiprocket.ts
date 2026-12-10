@@ -98,8 +98,11 @@ export async function createShiprocketOrder(order: any): Promise<{
   }
 
   const itemsSubtotal = order.items.reduce((sum: number, item: any) => sum + (item.price * item.qty), 0);
-  const shippingCharges = order.total - itemsSubtotal - (order.paymentMethod === 'COD' ? 49 : 0) - (order.discountAmount || 0);
-    const codTransactionCharge = order.paymentMethod === 'COD' ? 49 : 0;
+  const codTransactionCharge = order.paymentMethod === 'COD' ? 49 : 0;
+  // Prefer the shipping charge stored at order time. Fallback derivation:
+  // total = subtotal - discount + shipping + cod  =>  shipping = total - subtotal + discount - cod
+  const derivedShipping = Math.max(0, order.total - itemsSubtotal + (order.discountAmount || 0) - codTransactionCharge);
+  const shippingCharges = typeof order.shippingCharge === 'number' ? order.shippingCharge : derivedShipping;
 
     const allLipBalm = order.items.every((i: any) => i.slug === 'beetroot-lip-balm');
     const allBodyOil = order.items.length > 0 && order.items.every((i: any) => isBodyOilSlug(i.slug));

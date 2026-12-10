@@ -83,6 +83,8 @@ function rowToOrderRecord(order: any): OrderRecord {
       country: order.shipping_country || 'India',
     },
     total: order.total,
+    subtotal: order.subtotal,
+    shippingCharge: order.shipping_charge,
     couponCode: order.coupon_code || undefined,
     discountAmount: order.discount_amount || undefined,
     status: order.status,
