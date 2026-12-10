@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
-  const { amount, receipt, items } = body;
+  const { amount, receipt, items, discountAmount } = body;
 
   let finalAmount = amount;
   if (Array.isArray(items) && items.length > 0) {
@@ -38,7 +38,12 @@ export async function POST(req: NextRequest) {
       }
       computed += serverPrice * (it.qty || 1);
     }
-    finalAmount = Math.round(computed * 100);
+    // Include discount and shipping so Razorpay charges the same grand total
+    // shown at checkout (previously this dropped both).
+    const shippingCharge = computed >= 799 ? 0 : 49;
+    const discount = Math.min(Math.max(Number(discountAmount) || 0, 0), computed);
+    const expectedTotal = computed - discount + shippingCharge;
+    finalAmount = Math.round(expectedTotal * 100);
   }
 
   if (!finalAmount || typeof finalAmount !== 'number' || finalAmount <= 0) {

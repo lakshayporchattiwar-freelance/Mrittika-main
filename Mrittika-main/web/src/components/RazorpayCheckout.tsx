@@ -71,6 +71,7 @@ export default function RazorpayCheckout({
           amount: Math.round(total * 100),
           receipt: internalOrderId,
           items,
+          discountAmount: discountAmount || 0,
         }),
       });
 
