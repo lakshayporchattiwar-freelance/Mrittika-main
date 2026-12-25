@@ -377,6 +377,72 @@
   flex-shrink: 0;
 }
 
+.benefitsGridThree {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .benefitsGridThree {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.detailsSections {
+  margin-top: var(--space-10);
+}
+
+.sectionTitle {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-4);
+}
+
+.ingredientGrid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ritualGuide {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ritualStep {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed, 1.6);
+}
+
+.ritualNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white-warm);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+
+.tagline {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-text-dark);
+}
+
+.allergenNote {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 .relatedPrice {
   font-weight: 600;
   color: var(--color-primary);

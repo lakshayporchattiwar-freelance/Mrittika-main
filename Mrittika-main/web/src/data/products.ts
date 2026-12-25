@@ -22,7 +22,7 @@ export type Product = {
   image: string;
   images: string[];
   description?: string;
-  ingredients?: string[] | { name: string; benefit: string }[];
+  ingredients?: string[] | { name: string; benefit?: string }[];
   howToUse?: string[];
   benefits?: string[];
   category?: string;
@@ -33,6 +33,7 @@ export type Product = {
   isActive?: boolean;
   isNew?: boolean;
   netWeight?: string;
+  allergenNote?: string;
   variants?: ProductVariant[];
 };
 
@@ -113,37 +114,43 @@ export const products: Product[] = [
     category: "Face",
   },
   {
-    id: "p4",
-    name: "Mrittika Soft Glow Soap",
-    slug: "soft-glow-soap",
-    price: 130,
+    id: "detan-ubtan-soap",
+    name: "Detan Ubtan Soap",
+    slug: "detan-ubtan-soap",
+    tagline: "Reveal your skin's natural glow.",
+    shortDescription:
+      "Goat milk ubtan soap with masoor dal, chandan, rose, multani mitti and mulethi. Helps reduce tan and supports brightening skin care.",
+    description:
+      "Mrittika Detan Ubtan Soap brings the traditional ubtan ritual to your bath. Made on a goat milk soap base with masoor dal powder, chandan powder, rose powder, multani mitti and mulethi, it is designed to help reduce tan and support brightening skin care as part of your natural glow ritual.",
+    price: 149,
     rating: 0,
     reviewCount: 0,
-    shortDescription:
-      "Natural soap enriched with Manjistha, Mulethi & Chandan for de-tanning and radiant skin. Suitable for face and body.",
-    image: "/images/products/soft-glow-soap.webp",
-    images: [
-      "/images/products/soft-glow-soap.webp",
-    ],
-    description:
-      "Mrittika Soft Glow Soap is crafted from the same potent botanicals that make our Soft Glow Face Pack so beloved. Enriched with Manjistha for blood purification and complexion brightening, Mulethi for deep de-pigmentation, Masoor Dal for gentle exfoliation, Chandan (Sandalwood) powder for its cooling and anti-inflammatory properties, and Rose Powder for natural fragrance and skin softening — this soap is a complete daily ritual for your face and body. Use it twice a day followed by a moisturiser for visibly brighter, de-tanned, and dullness-free skin within weeks.",
-    ingredients: [
-      "Manjistha (Indian Madder) — brightens complexion, purifies skin",
-      "Mulethi (Licorice Root) — reduces pigmentation and dark spots",
-      "Masoor Dal (Red Lentil) — gentle exfoliation and glow",
-      "Chandan Powder (Sandalwood) — cooling, anti-inflammatory",
-      "Rose Powder — softens skin, natural fragrance",
-    ],
-    howToUse: [
-      "Wet your face and/or body with lukewarm water",
-      "Lather the soap between your palms and apply gently in circular motions",
-      "Leave on for 30 seconds for maximum benefit",
-      "Rinse thoroughly with water",
-      "Pat dry and apply a moisturiser immediately after",
-    ],
+    image: "/images/products/detan-ubtan-soap.webp",
+    images: ["/images/products/detan-ubtan-soap.webp"],
     category: "Body",
+    tags: ["soap", "ubtan", "detan", "de-tan", "goat milk", "glow", "brightening"],
+    sku: "MDU-SOAP-001",
+    weight: 0.15,
+    stock: 100,
+    isActive: true,
     isNew: true,
-    weight: 0.10,
+    netWeight: "100 gm",
+    allergenNote: "Contains goat milk.",
+    ingredients: [
+      { name: "Goat milk soap base" },
+      { name: "Masoor dal powder (red lentil)" },
+      { name: "Chandan powder (sandalwood)" },
+      { name: "Rose powder" },
+      { name: "Multani mitti (Fuller's earth)" },
+      { name: "Mulethi (licorice root)" },
+    ],
+    benefits: ["Helps Reduce Tan", "Brightening Care", "Natural Glow Ritual"],
+    howToUse: [
+      "Wet your skin with lukewarm water.",
+      "Lather the soap between your palms.",
+      "Massage gently over the skin in circular motions.",
+      "Rinse thoroughly with water and pat dry.",
+    ],
   },
   {
     id: "beetroot-lip-balm",

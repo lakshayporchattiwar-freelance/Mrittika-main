@@ -15,6 +15,7 @@ type ProductInfo = {
   slug: string
   price: number
   mrp?: number
+  sku?: string
   image: string
 }
 
@@ -23,6 +24,7 @@ export default function ProductCTA({ productId }: ProductCTAProps) {
   const router = useRouter()
   const [product, setProduct] = useState<ProductInfo | null>(null)
   const [buyNowLoading, setBuyNowLoading] = useState(false)
+  const [qty, setQty] = useState(1)
 
   useEffect(() => {
     fetch(`/api/products/${productId}`)
@@ -42,8 +44,9 @@ export default function ProductCTA({ productId }: ProductCTAProps) {
       slug: product.slug,
       price: product.price,
       mrp: product.mrp,
-      qty: 1,
+      qty,
       image: product.image,
+      sku: product.sku,
     })
   }
 
@@ -57,8 +60,9 @@ export default function ProductCTA({ productId }: ProductCTAProps) {
       slug: product.slug,
       price: product.price,
       mrp: product.mrp,
-      qty: 1,
+      qty,
       image: product.image,
+      sku: product.sku,
     })
     router.push("/checkout")
   }
@@ -73,6 +77,27 @@ export default function ProductCTA({ productId }: ProductCTAProps) {
 
   return (
     <div className={styles.cta}>
+      <div className={styles.qtyRow}>
+        <span className={styles.qtyLabel}>Quantity</span>
+        <div className={styles.qtyControl}>
+          <button
+            type="button"
+            onClick={() => setQty((q) => Math.max(1, q - 1))}
+            disabled={qty <= 1}
+            aria-label="Decrease quantity"
+          >
+            −
+          </button>
+          <span>{qty}</span>
+          <button
+            type="button"
+            onClick={() => setQty((q) => q + 1)}
+            aria-label="Increase quantity"
+          >
+            +
+          </button>
+        </div>
+      </div>
       <button className="btn btn-primary btn-lg" onClick={handleAdd}>
         Add to Cart
       </button>

@@ -3,22 +3,23 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
-import { getShopProducts } from "@/lib/shopProducts"
-import { getProductVariants } from "@/lib/shopProducts"
+import { getShopProducts, getProductVariants } from "@/lib/shopProducts"
 import { getUgcForProduct } from "@/lib/ugc"
 import { getDiscountPercent } from "@/data/products"
 import ProductCTA from "@/components/ProductCTA"
-import BodyOilPurchasePanel from "@/components/BodyOilPurchasePanel"
 import ProductGallery from "@/components/ProductGallery"
+import VariantProductTop from "./VariantProductTop"
 import { ProductReviews } from "@/components/ReviewSection"
 import LiveProductRating from "@/components/LiveProductRating"
 import UGCSection from "@/components/UGCSection"
-import { Droplets, Heart, Leaf, Sparkles } from "lucide-react"
+import { Droplets, Heart, Leaf, Sparkles, Smile } from "lucide-react"
 import styles from "./product.module.css"
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>
 }
+
+type Ingredient = string | { name: string; benefit?: string }
 
 export async function generateStaticParams() {
   const products = await getShopProducts()
@@ -79,6 +80,44 @@ function AccordionItem({
   )
 }
 
+function BenefitIcon({ label }: { label: string }) {
+  const l = label.toLowerCase()
+  const Icon = l.includes("ritual")
+    ? Smile
+    : l.includes("tan") || l.includes("detan")
+      ? Leaf
+      : l.includes("bright") || l.includes("glow")
+        ? Sparkles
+        : l.includes("moistur") || l.includes("hydrat")
+          ? Droplets
+          : l.includes("soft") || l.includes("nourish")
+            ? Heart
+            : Sparkles
+  return <Icon size={24} className={styles.benefitIcon} />
+}
+
+function IngredientContent({ item, namesOnly }: { item: Ingredient; namesOnly: boolean }) {
+  if (typeof item === "object") {
+    return (
+      <>
+        <strong>{item.name}</strong>
+        {!namesOnly && item.benefit && (
+          <span className={styles.ingredientBenefit}> — {item.benefit}</span>
+        )}
+      </>
+    )
+  }
+  const parts = namesOnly ? [item] : item.split(/\s*[—–-]\s*/)
+  const name = parts[0]
+  const benefit = parts.slice(1).join(" — ")
+  return (
+    <>
+      <strong>{name}</strong>
+      {benefit && <span className={styles.ingredientBenefit}> — {benefit}</span>}
+    </>
+  )
+}
+
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params
   const products = await getShopProducts()
@@ -91,6 +130,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const ugcItems = await getUgcForProduct(product.slug)
   const variants = await getProductVariants(product.slug)
   const hasVariants = variants && variants.length > 0
+  const isLipBalm = product.slug === "beetroot-lip-balm"
+  const isSoap = product.slug === "detan-ubtan-soap"
+  const mrp = product.mrp ?? product.comparePrice
+  const discount = getDiscountPercent(product.price, mrp)
 
   const productJsonLd = {
     "@context": "https://schema.org/",
@@ -107,9 +150,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
     },
     "brand": { "@type": "Brand", "name": "Mrittika" },
   };
-  const isLipBalm = product.slug === "beetroot-lip-balm"
-  const mrp = product.mrp ?? product.comparePrice
-  const discount = getDiscountPercent(product.price, mrp)
 
   return (
     <section className={`section ${styles.product}`}>
@@ -123,63 +163,93 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <span>{product.name}</span>
         </div>
 
-        <div className={styles.topGrid}>
-          <ProductGallery
-            product={product}
-            aspectRatio={isLipBalm ? "3 / 4" : "1 / 1"}
-            contain={isLipBalm}
-          />
+        {hasVariants ? (
+          <VariantProductTop product={product} variants={variants} />
+        ) : (
+          <div className={styles.topGrid}>
+            <ProductGallery
+              product={product}
+              aspectRatio={isSoap ? "1 / 1" : isLipBalm ? "3 / 4" : "1 / 1"}
+              contain={isLipBalm || isSoap}
+            />
 
-          <div className={styles.details}>
-            <div className={styles.badges}>
-              <span className="badge">Natural</span>
-              <span className="badge">Handcrafted</span>
-              {product.isNew && <span className={styles.newBadge}>New</span>}
-              {isLipBalm && <span className={styles.weightPill}>5 gm</span>}
-            </div>
-            <h1>{product.name}</h1>
-            <div className={styles.rating}>
-              <LiveProductRating slug={product.slug} fallback={product.rating} />
-            </div>
-            <div className={styles.price}>
-              ₹{product.price}
-              {mrp && mrp > product.price && (
-                <>
-                  <span className={styles.mrp}>₹{mrp}</span>
-                  <span className={styles.discountPill}>{discount}% OFF</span>
-                </>
+            <div className={styles.details}>
+              <div className={styles.badges}>
+                <span className="badge">Natural</span>
+                <span className="badge">Handcrafted</span>
+                {product.isNew && <span className={styles.newBadge}>New</span>}
+                {product.netWeight && <span className={styles.weightPill}>{product.netWeight}</span>}
+              </div>
+              <h1>{product.name}</h1>
+              <div className={styles.rating}>
+                <LiveProductRating slug={product.slug} fallback={product.rating} />
+              </div>
+              <div className={styles.price}>
+                ₹{product.price}
+                {mrp && mrp > product.price && (
+                  <>
+                    <span className={styles.mrp}>₹{mrp}</span>
+                    <span className={styles.discountPill}>{discount}% OFF</span>
+                  </>
+                )}
+              </div>
+              {(isLipBalm || isSoap) && (
+                <p className={styles.taxNote}>Inclusive of all taxes</p>
               )}
-            </div>
-            {isLipBalm && <p className={styles.taxNote}>Inclusive of all taxes</p>}
-            <p className={styles.shortDesc}>{product.shortDescription}</p>
-            {hasVariants ? (
-              <BodyOilPurchasePanel product={product} variants={variants} />
-            ) : (
+              {product.tagline && <p className={styles.tagline}>{product.tagline}</p>}
+              <p className={styles.shortDesc}>{product.shortDescription}</p>
+              {product.allergenNote && (
+                <p className={styles.allergenNote}>{product.allergenNote}</p>
+              )}
               <ProductCTA productId={product.id} />
-            )}
-            <div className={styles.trust}>
-              <span>Free shipping</span>
-              <span>Easy returns</span>
-              <span>COD available</span>
+              <div className={styles.trust}>
+                <span>Free shipping</span>
+                <span>Easy returns</span>
+                <span>COD available</span>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
-        <UGCSection items={ugcItems} />
-
-        {isLipBalm && (
-          <div className={styles.benefitsGrid}>
-            {[
-              { icon: Droplets, label: "Deeply Moisturises" },
-              { icon: Heart, label: "Soft & Supple Lips" },
-              { icon: Leaf, label: "100% Natural" },
-              { icon: Sparkles, label: "Natural Beetroot Tint" },
-            ].map(({ icon: Icon, label }) => (
-              <div key={label} className={styles.benefitCard}>
-                <Icon size={24} className={styles.benefitIcon} />
-                <span>{label}</span>
+        {product.benefits && product.benefits.length > 0 && (
+          <div
+            className={`${styles.benefitsGrid} ${
+              product.benefits.length === 3 ? styles.benefitsGridThree : ""
+            }`}
+          >
+            {product.benefits.map((benefit) => (
+              <div key={benefit} className={styles.benefitCard}>
+                <BenefitIcon label={benefit} />
+                <span>{benefit}</span>
               </div>
             ))}
+          </div>
+        )}
+
+        {product.ingredients && product.ingredients.length > 0 && (
+          <div className={styles.detailsSections}>
+            <h2 className={styles.sectionTitle}>What&apos;s Inside</h2>
+            <ul className={styles.ingredientGrid}>
+              {product.ingredients.map((item, index) => (
+                <li key={index} className={styles.ingredientRow}>
+                  <IngredientContent item={item} namesOnly={isSoap} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {product.howToUse && product.howToUse.length > 0 && (
+          <div className={styles.detailsSections}>
+            <h2 className={styles.sectionTitle}>Ritual Guide</h2>
+            <ol className={styles.ritualGuide}>
+              {product.howToUse.map((step, index) => (
+                <li key={index} className={styles.ritualStep}>
+                  <span className={styles.ritualNumber}>{index + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         )}
 
@@ -195,37 +265,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
             )}
           </AccordionItem>
 
-          {product.ingredients && product.ingredients.length > 0 && (
-            <AccordionItem title="Ingredients">
-              <ul className={styles.ingredientList}>
-                {product.ingredients.map((item, i) => {
-                  const parts = String(item).split(/\s*[—–-]\s*/)
-                  const name = parts[0]
-                  const benefit = parts.slice(1).join(" — ")
-                  return (
-                    <li key={i} className={styles.ingredientRow}>
-                      <strong>{name}</strong>
-                      {benefit && <span className={styles.ingredientBenefit}> — {benefit}</span>}
-                    </li>
-                  )
-                })}
-              </ul>
-            </AccordionItem>
-          )}
-
-          {product.howToUse && product.howToUse.length > 0 && (
-            <AccordionItem title="How to Use">
-              <ol className={styles.steps}>
-                {product.howToUse.map((step, index) => (
-                  <li key={index} className={styles.step}>
-                    <span className={styles.stepNumber}>{index + 1}</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </AccordionItem>
-          )}
-
           {product.goodToKnow && (
             <AccordionItem title="Good to Know">
               <p style={{ whiteSpace: "pre-line" }}>{product.goodToKnow}</p>
@@ -235,10 +274,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <AccordionItem title="Product Information">
             <div>
               <p><strong>MRP:</strong> ₹{mrp ?? product.price} (inclusive of all taxes)</p>
-              {product.slug === "beetroot-lip-balm" && (
-                <p><strong>Net Quantity:</strong> 5 g</p>
-              )}
-              {product.slug === "mrittika-body-oil" && (
+              {product.netWeight && <p><strong>Net Quantity:</strong> {product.netWeight}</p>}
+              {isLipBalm && !product.netWeight && <p><strong>Net Quantity:</strong> 5 g</p>}
+              {product.slug === "mrittika-body-oil" && !product.netWeight && (
                 <p><strong>Net Quantity:</strong> 100 ml</p>
               )}
               <p><strong>Country of Origin:</strong> Made in India</p>
@@ -246,9 +284,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p><strong>Batch No. / Manufacturing Date / Expiry:</strong> Printed on the product packaging</p>
               <p><strong>Storage:</strong> Store in a cool, dry place away from direct sunlight. Keep the container closed after use.</p>
               <p><strong>Caution:</strong> For external use only. Perform a patch test before first use. Discontinue use if irritation occurs. Keep out of reach of children.</p>
-              {/* TODO — OWNER APPROVAL REQUIRED: verify every declaration above
-                  against the physical label artwork, and add confirmed net
-                  quantities for face packs and soap once supplied (do not invent). */}
             </div>
           </AccordionItem>
 
@@ -279,6 +314,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
               ))}
           </div>
         </div>
+
+        <UGCSection items={ugcItems} />
       </div>
     </section>
   )

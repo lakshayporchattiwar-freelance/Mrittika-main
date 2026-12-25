@@ -4,8 +4,8 @@ const PRODUCT_WEIGHTS_KG: Record<string, number> = {
   'ubtan-mix-face-pack': 0.25,
   'soft-glow-face-pack': 0.25,
   'oil-control-face-pack': 0.25,
-  'soft-glow-soap': 0.10,
   'beetroot-lip-balm': 0.03,
+  'detan-ubtan-soap': 0.15,
   'santal-ambrosia': 0.10,
   'lavender-elixir': 0.10,
   'vanilla-mocha-vibes': 0.10,
@@ -19,6 +19,7 @@ function isBodyOilSlug(slug: string): boolean {
 
 const PRODUCT_HSN: Record<string, number> = {
   'beetroot-lip-balm': 33041000,
+  'detan-ubtan-soap': 34011190,
 };
 
 export async function getShiprocketToken(): Promise<string> {
@@ -130,7 +131,7 @@ export async function createShiprocketOrder(order: any): Promise<{
     shipping_is_billing: true,
     order_items: order.items.map((item: any) => ({
       name: item.name,
-      sku: item.slug || item.id || 'SKU-DEFAULT',
+      sku: item.sku || item.slug || item.id || 'SKU-DEFAULT',
       units: item.qty,
       selling_price: String(item.price),
       discount: '',

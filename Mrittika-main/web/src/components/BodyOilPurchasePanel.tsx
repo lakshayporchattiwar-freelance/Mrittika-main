@@ -11,15 +11,31 @@ import styles from "./BodyOilPurchasePanel.module.css";
 type BodyOilPurchasePanelProps = {
   product: ShopProduct;
   variants: ShopProductVariant[];
+  selectedSlug?: string;
+  onSelectedSlugChange?: (slug: string) => void;
 };
 
-export default function BodyOilPurchasePanel({ product, variants }: BodyOilPurchasePanelProps) {
+export default function BodyOilPurchasePanel({
+  product,
+  variants,
+  selectedSlug: selectedSlugProp,
+  onSelectedSlugChange,
+}: BodyOilPurchasePanelProps) {
   const { addItem } = useCart();
   const router = useRouter();
-  const [selectedSlug, setSelectedSlug] = useState<string>(variants[0]?.slug || "");
+  const [internalSlug, setInternalSlug] = useState<string>(variants[0]?.slug || "");
   const [buyNowLoading, setBuyNowLoading] = useState(false);
 
+  const selectedSlug = selectedSlugProp ?? internalSlug;
   const selected = variants.find((v) => v.slug === selectedSlug) || variants[0] || null;
+
+  const handleSelect = (slug: string) => {
+    if (selectedSlugProp) {
+      onSelectedSlugChange?.(slug);
+    } else {
+      setInternalSlug(slug);
+    }
+  };
 
   const handleAdd = () => {
     if (!selected) return;
@@ -69,7 +85,7 @@ export default function BodyOilPurchasePanel({ product, variants }: BodyOilPurch
 
   return (
     <div className={styles.panel}>
-      <VariantSelector variants={variants} value={selectedSlug} onChange={setSelectedSlug} />
+      <VariantSelector variants={variants} value={selected?.slug || ""} onChange={handleSelect} />
       <div className={styles.actions}>
         <button className="btn btn-primary btn-lg" onClick={handleAdd}>
           Add to Cart

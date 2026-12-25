@@ -1,3 +1,46 @@
+.qtyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.qtyLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.qtyControl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--color-white-warm);
+}
+
+.qtyControl button {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  background: transparent;
+  color: var(--color-text-dark);
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qtyControl button:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.qtyControl span {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
 .cta {
   display: grid;
   gap: var(--space-3);

@@ -34,6 +34,10 @@ export interface ShopProduct {
   stockQuantity?: number
   status?: string
   isNew?: boolean
+  sku?: string
+  netWeight?: string
+  allergenNote?: string
+  tagline?: string
   variants?: ShopProductVariant[]
 }
 
@@ -50,6 +54,33 @@ function normalizeCategory(p: any): string | undefined {
   if (slug.includes("soap") || name.includes("soap")) return "Body"
   if (slug.includes("bundle") || name.includes("bundle")) return "Bundles"
   return undefined
+}
+
+type ProductExtra = {
+  tagline?: string
+  netWeight?: string
+  allergenNote?: string
+  note?: string
+}
+
+function parseProductExtra(value: unknown): ProductExtra {
+  if (value && typeof value === "object") {
+    const obj = value as Record<string, unknown>
+    return {
+      tagline: typeof obj.tagline === "string" ? obj.tagline : undefined,
+      netWeight: typeof obj.netWeight === "string" ? obj.netWeight : undefined,
+      allergenNote: typeof obj.allergenNote === "string" ? obj.allergenNote : undefined,
+      note: typeof obj.note === "string" ? obj.note : undefined,
+    }
+  }
+  if (typeof value !== "string") return {}
+  const trimmed = value.trim()
+  if (!trimmed.startsWith("{")) return {}
+  try {
+    return parseProductExtra(JSON.parse(trimmed))
+  } catch {
+    return {}
+  }
 }
 
 export async function getShopProducts(): Promise<ShopProduct[]> {
@@ -124,6 +155,12 @@ export async function getShopProducts(): Promise<ShopProduct[]> {
     const dbVariants = variantMap.get(p.id)
     const variantsToAttach = dbVariants && dbVariants.length > 0 ? dbVariants : (staticVariantMap.get(p.slug) || undefined)
 
+    const extra = parseProductExtra(p.good_to_know)
+    const rawGoodToKnow =
+      typeof p.good_to_know === "string" && p.good_to_know.trim().startsWith("{")
+        ? undefined
+        : p.good_to_know || undefined
+
     return {
       id: p.id,
       name: p.name,
@@ -140,12 +177,16 @@ export async function getShopProducts(): Promise<ShopProduct[]> {
       benefits: p.benefits || undefined,
       ingredients: p.ingredients || undefined,
       howToUse: p.how_to_use || undefined,
-      goodToKnow: p.good_to_know || undefined,
+      goodToKnow: rawGoodToKnow || extra.note || undefined,
       category: normalizeCategory(p),
       weight: p.weight || undefined,
       stockQuantity: p.stock_quantity ?? p.stock ?? undefined,
       status: p.status || undefined,
       isNew: p.is_new || undefined,
+      sku: p.sku || undefined,
+      netWeight: p.net_weight || extra.netWeight || undefined,
+      allergenNote: p.allergen_note || extra.allergenNote || undefined,
+      tagline: p.tagline || extra.tagline || undefined,
       variants: variantsToAttach,
     }
   })

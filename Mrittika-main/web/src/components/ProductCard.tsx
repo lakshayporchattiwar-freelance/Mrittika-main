@@ -36,7 +36,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
     image: defaultVariant?.image ?? product.image,
     variantKey: defaultVariant?.slug,
     variantName: defaultVariant?.name,
-    sku: defaultVariant?.sku,
+    sku: defaultVariant?.sku ?? product.sku,
   });
 
   useEffect(() => {

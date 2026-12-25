@@ -1,3 +1,5 @@
+import { knownProductSlugs } from "./catalog";
+
 const STORAGE_KEY = "mrittika_wishlist";
 
 function emitChange() {
@@ -8,7 +10,16 @@ export function getWishlist(): string[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    const valid = parsed.filter(
+      (slug): slug is string =>
+        typeof slug === "string" && knownProductSlugs.has(slug)
+    );
+    if (valid.length !== parsed.length) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(valid));
+    }
+    return valid;
   } catch {
     return [];
   }

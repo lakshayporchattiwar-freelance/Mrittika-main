@@ -98,9 +98,9 @@ export default function RootLayout({
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
+        <Toaster />
         {children}
         <Analytics />
-        <Toaster />
       </body>
     </html>
   );

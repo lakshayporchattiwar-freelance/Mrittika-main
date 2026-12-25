@@ -1,7 +1,9 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 import type { CartItem } from "@/lib/types";
+import { isKnownCartItem } from "@/lib/catalog";
+import { toast } from "sonner";
 
 export type AppliedCoupon = {
   code: string;
@@ -33,14 +35,20 @@ export function useCart(): CartContextType {
 const STORAGE_KEY = "mrittika_cart";
 const COUPON_KEY = "mrittika_coupon";
 
-function readStorage(): CartItem[] {
+function readStorage(): { items: CartItem[]; removed: boolean } {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) return JSON.parse(stored);
+    if (!stored) return { items: [], removed: false };
+    const parsed = JSON.parse(stored);
+    if (!Array.isArray(parsed)) return { items: [], removed: false };
+    const items = parsed.filter(
+      (item): item is CartItem =>
+        !!item && typeof item === "object" && isKnownCartItem(item)
+    );
+    return { items, removed: items.length !== parsed.length };
   } catch {
-    // ignore
+    return { items: [], removed: false };
   }
-  return [];
 }
 
 function readCouponStorage(): AppliedCoupon | null {
@@ -57,11 +65,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [appliedCoupon, setAppliedCouponState] = useState<AppliedCoupon | null>(null);
   const [mounted, setMounted] = useState(false);
+  const prunedOnce = useRef(false);
 
   useEffect(() => {
-    setItems(readStorage());
+    const { items, removed } = readStorage();
+    setItems(items);
     setAppliedCouponState(readCouponStorage());
     setMounted(true);
+    if (removed && !prunedOnce.current) {
+      prunedOnce.current = true;
+      toast("An item in your cart is no longer available and was removed.");
+    }
   }, []);
 
   useEffect(() => {

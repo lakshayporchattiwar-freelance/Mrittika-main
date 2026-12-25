@@ -36,6 +36,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/product/soft-glow-soap",
+        destination: "/product/detan-ubtan-soap",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
